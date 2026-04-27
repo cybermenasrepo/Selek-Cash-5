@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ — SELEK Cash</title>
+<link rel="stylesheet" href="styles.css?v=5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* =========================================================
+     FAQ — page-specific styles
+     ========================================================= */
+
+  /* ---------- Hero ---------- */
+  .faq-hero { padding: 70px 0 36px; position: relative; }
+  .faq-hero::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+    background:
+      radial-gradient(700px 280px at 18% 8%, rgba(0,200,83,0.16), transparent 70%),
+      radial-gradient(560px 280px at 86% 12%, rgba(226,55,68,0.12), transparent 70%);
+  }
+  .faq-hero > .container { position: relative; z-index: 1; }
+  .faq-hero h1 {
+    font-size: clamp(40px, 5vw, 68px); font-weight: 800; line-height: 1.04;
+    letter-spacing: -0.025em; max-width: 920px; margin-top: 4px;
+    color: #fff; text-wrap: balance;
+  }
+  .faq-hero h1 .accent-g { color: var(--green-light); }
+  .faq-hero h1 .accent-r { color: var(--red); }
+  .faq-hero p.sub {
+    color: var(--text-dim); font-size: 18px; line-height: 1.6;
+    margin-top: 18px; max-width: 660px;
+  }
+
+  /* hero stats strip */
+  .faq-stats {
+    margin-top: 36px; display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 0; border: 1px solid var(--border);
+    border-radius: 16px; overflow: hidden; background: rgba(16,26,41,0.55);
+    backdrop-filter: blur(8px);
+  }
+  .faq-stats .stat {
+    padding: 22px 24px; position: relative;
+    border-right: 1px solid var(--border);
+  }
+  .faq-stats .stat:last-child { border-right: 0; }
+  body.rtl .faq-stats .stat { border-right: 0; border-left: 1px solid var(--border); }
+  body.rtl .faq-stats .stat:last-child { border-left: 0; }
+  .faq-stats .k {
+    font: 700 28px/1 var(--mono); color: #fff; letter-spacing: -0.01em;
+    background: linear-gradient(180deg, #fff, #b9c6d8);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .faq-stats .l {
+    color: var(--text-dim); font-size: 12.5px; margin-top: 8px;
+    letter-spacing: 0.02em; line-height: 1.45;
+  }
+  .faq-stats .stat::before {
+    content: ""; position: absolute; left: 0; top: 22px; bottom: 22px; width: 2px;
+    background: linear-gradient(180deg, var(--green-light), transparent);
+    opacity: 0; transition: opacity .25s;
+  }
+  body.rtl .faq-stats .stat::before { left: auto; right: 0; }
+  .faq-stats .stat:hover::before { opacity: 1; }
+  .faq-stats .stat:nth-child(2)::before { background: linear-gradient(180deg, var(--green), transparent); }
+  .faq-stats .stat:nth-child(3)::before { background: linear-gradient(180deg, var(--yellow), transparent); }
+  .faq-stats .stat:nth-child(4)::before { background: linear-gradient(180deg, var(--red), transparent); }
+
+  /* ---------- Big search ---------- */
+  .faq-search-wrap {
+    position: sticky; top: 64px; z-index: 20; padding: 14px 0 12px;
+    background: rgba(6,12,20,0.86);
+    backdrop-filter: blur(14px) saturate(140%);
+    border-bottom: 1px solid var(--border);
+    margin-top: 28px;
+  }
+  .faq-search {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border-2);
+    border-radius: 14px; padding: 6px 8px 6px 18px;
+    transition: all .2s;
+  }
+  body.rtl .faq-search { padding: 6px 18px 6px 8px; }
+  .faq-search:focus-within {
+    border-color: rgba(0,200,83,0.55);
+    box-shadow: 0 0 0 4px rgba(0,200,83,0.08);
+  }
+  .faq-search svg.search-ic { color: var(--text-dim); flex: 0 0 22px; }
+  .faq-search input {
+    flex: 1; background: transparent; border: 0; outline: 0;
+    color: #fff; font: 500 16px/1.4 var(--font); padding: 14px 0;
+    min-width: 0;
+  }
+  .faq-search input::placeholder { color: var(--text-faint); }
+  .faq-search .kbd {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 7px 10px; border-radius: 8px;
+    background: rgba(255,255,255,0.06); border: 1px solid var(--border-2);
+    font: 600 12px/1 var(--mono); color: var(--text-dim);
+    letter-spacing: 0.02em; flex: 0 0 auto;
+  }
+  .faq-search .clear {
+    width: 32px; height: 32px; border-radius: 8px; display: none;
+    place-items: center; background: rgba(255,255,255,0.06);
+    color: var(--text-dim); border: 0; cursor: pointer; transition: all .15s;
+  }
+  .faq-search .clear:hover { background: rgba(226,55,68,0.18); color: var(--red); }
+  .faq-search.has-query .clear { display: grid; }
+  .faq-search.has-query .kbd { display: none; }
+
+  /* ---------- Category pills ---------- */
+  .faq-cats {
+    display: flex; gap: 10px; flex-wrap: wrap;
+    margin-top: 18px; align-items: stretch;
+  }
+  .cat-pill {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 10px 14px; border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-size: 13px; font-weight: 600; color: var(--text-dim);
+    cursor: pointer; transition: all .18s; user-select: none;
+    white-space: nowrap;
+  }
+  .cat-pill:hover { border-color: var(--border-2); color: var(--text); transform: translateY(-1px); }
+  .cat-pill .ic {
+    width: 22px; height: 22px; border-radius: 6px;
+    display: grid; place-items: center;
+    background: rgba(0,200,83,0.14); color: var(--green-light);
+    transition: all .18s;
+  }
+  .cat-pill .ic svg { width: 14px; height: 14px; }
+  .cat-pill .count {
+    font: 700 11px/1 var(--mono); color: var(--text-faint);
+    padding: 4px 7px; border-radius: 999px;
+    background: rgba(255,255,255,0.04);
+    transition: all .18s;
+  }
+  .cat-pill.active {
+    background: rgba(0,200,83,0.14);
+    border-color: rgba(0,200,83,0.45);
+    color: #fff;
+  }
+  .cat-pill.active .ic { background: var(--green); color: #00210E; }
+  .cat-pill.active .count { background: rgba(0,200,83,0.22); color: var(--green-light); }
+
+  /* ---------- Body / two-col ---------- */
+  .faq-body { padding: 56px 0 90px; }
+  .faq-body .two-col {
+    display: grid; grid-template-columns: 1.45fr 0.9fr; gap: 56px; align-items: start;
+  }
+
+  /* ---------- Category groups ---------- */
+  .cat-group { margin-bottom: 48px; scroll-margin-top: 160px; }
+  .cat-group:last-child { margin-bottom: 0; }
+  .cat-head {
+    display: flex; align-items: center; gap: 14px; margin-bottom: 18px;
+    padding-bottom: 14px; border-bottom: 1px solid var(--border);
+  }
+  .cat-head .ic-wrap {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: rgba(0,200,83,0.12); color: var(--green-light);
+    border: 1px solid rgba(0,200,83,0.25);
+    display: grid; place-items: center; flex: 0 0 44px;
+  }
+  .cat-head .ic-wrap svg { width: 22px; height: 22px; }
+  .cat-head .ic-wrap.red { background: rgba(226,55,68,0.12); color: var(--red); border-color: rgba(226,55,68,0.28); }
+  .cat-head .ic-wrap.yellow { background: rgba(255,200,87,0.12); color: var(--yellow); border-color: rgba(255,200,87,0.32); }
+  .cat-head .titles { flex: 1; min-width: 0; }
+  .cat-head .titles .eyebrow-tag {
+    font: 600 11px/1 var(--mono); color: var(--green-light);
+    letter-spacing: 0.12em; text-transform: uppercase;
+    display: block; margin-bottom: 4px;
+  }
+  .cat-head.red .eyebrow-tag { color: var(--red); }
+  .cat-head.yellow .eyebrow-tag { color: var(--yellow); }
+  .cat-head .titles h2 {
+    font-size: 24px; font-weight: 700; color: #fff;
+    margin: 0; letter-spacing: -0.01em;
+  }
+  .cat-head .titles .desc {
+    color: var(--text-faint); font-size: 13.5px; margin-top: 4px;
+  }
+  .cat-head .num {
+    font: 700 13px/1 var(--mono); color: var(--text-dim);
+    padding: 6px 10px; border-radius: 8px;
+    background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+    flex: 0 0 auto;
+  }
+
+  /* ---------- FAQ accordion ---------- */
+  .faq-list { display: flex; flex-direction: column; gap: 10px; }
+  .faq-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: all .22s;
+  }
+  .faq-item:hover { border-color: var(--border-2); }
+  .faq-item[open] {
+    border-color: rgba(0,200,83,0.4);
+    background: linear-gradient(180deg, rgba(0,200,83,0.06), rgba(16,26,41,0.6));
+  }
+  .faq-item[open]:has(.faq-q-num.red) { border-color: rgba(226,55,68,0.4); background: linear-gradient(180deg, rgba(226,55,68,0.06), rgba(16,26,41,0.6)); }
+
+  .faq-item summary {
+    list-style: none; cursor: pointer;
+    padding: 18px 60px 18px 22px;
+    display: flex; align-items: center; gap: 14px;
+    font-weight: 600; font-size: 16px; color: #fff;
+    line-height: 1.45; position: relative; user-select: none;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  body.rtl .faq-item summary { padding: 18px 22px 18px 60px; }
+
+  .faq-q-num {
+    flex: 0 0 auto;
+    font: 700 11px/1 var(--mono); color: var(--green-light);
+    padding: 6px 8px; border-radius: 6px;
+    background: rgba(0,200,83,0.12);
+    letter-spacing: 0.02em;
+  }
+  .faq-q-num.red { color: var(--red); background: rgba(226,55,68,0.12); }
+  .faq-q-num.yellow { color: var(--yellow); background: rgba(255,200,87,0.12); }
+
+  .faq-q-text { flex: 1; min-width: 0; }
+
+  .faq-item summary::after {
+    content: "";
+    position: absolute; right: 22px; top: 50%;
+    width: 26px; height: 26px; border-radius: 999px;
+    background: rgba(255,255,255,0.05);
+    transform: translateY(-50%);
+    transition: all .22s;
+  }
+  body.rtl .faq-item summary::after { right: auto; left: 22px; }
+  .faq-item summary::before {
+    content: "";
+    position: absolute; right: 31px; top: 50%;
+    width: 8px; height: 8px;
+    border-right: 2px solid var(--text-dim);
+    border-bottom: 2px solid var(--text-dim);
+    transform: translateY(-78%) rotate(45deg);
+    transition: all .22s;
+    z-index: 1;
+  }
+  body.rtl .faq-item summary::before { right: auto; left: 31px; }
+  .faq-item[open] summary::before {
+    transform: translateY(-22%) rotate(-135deg);
+    border-color: var(--green-light);
+  }
+  .faq-item[open] summary::after { background: rgba(0,200,83,0.14); }
+
+  .faq-body-content {
+    padding: 0 22px 22px; color: var(--text-dim);
+    font-size: 14.5px; line-height: 1.7;
+    margin-left: 56px;
+  }
+  body.rtl .faq-body-content { margin-left: 0; margin-right: 56px; }
+
+  .faq-body-content p { margin-bottom: 10px; }
+  .faq-body-content p:last-child { margin-bottom: 0; }
+
+  /* highlight matches */
+  mark.faq-mark {
+    background: rgba(255,200,87,0.22); color: #FFE9A8;
+    padding: 1px 3px; border-radius: 3px; font-weight: 600;
+  }
+
+  /* ---------- Empty state ---------- */
+  .faq-empty {
+    display: none; text-align: center;
+    padding: 60px 24px;
+    border: 1px dashed var(--border-2); border-radius: 16px;
+    background: rgba(16,26,41,0.4);
+  }
+  .faq-empty .ic-wrap {
+    width: 60px; height: 60px; margin: 0 auto 18px;
+    border-radius: 16px; background: rgba(226,55,68,0.12);
+    color: var(--red); display: grid; place-items: center;
+    border: 1px solid rgba(226,55,68,0.25);
+  }
+  .faq-empty h3 { color: #fff; font-size: 19px; margin-bottom: 8px; }
+  .faq-empty p { color: var(--text-dim); font-size: 14px; }
+
+  /* ---------- Sidecard ---------- */
+  .faq-side { position: sticky; top: 200px; display: flex; flex-direction: column; gap: 16px; }
+
+  .side-toc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px; padding: 22px;
+  }
+  .side-toc h4 {
+    font: 600 11px/1 var(--mono); color: var(--text-faint);
+    letter-spacing: 0.14em; text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .side-toc ul { list-style: none; display: flex; flex-direction: column; gap: 2px; }
+  .side-toc ul a {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; padding: 10px 12px; border-radius: 10px;
+    font-size: 13.5px; color: var(--text-dim);
+    transition: all .15s; position: relative;
+  }
+  .side-toc ul a::before {
+    content: ""; position: absolute; left: 0; top: 50%;
+    transform: translateY(-50%); width: 3px; height: 0;
+    background: var(--green-light); border-radius: 2px;
+    transition: height .2s;
+  }
+  body.rtl .side-toc ul a::before { left: auto; right: 0; }
+  .side-toc ul a:hover {
+    background: rgba(255,255,255,0.04); color: var(--text);
+    padding-left: 16px;
+  }
+  body.rtl .side-toc ul a:hover { padding-left: 12px; padding-right: 16px; }
+  .side-toc ul a.active {
+    background: rgba(0,200,83,0.1); color: var(--green-light);
+    font-weight: 600; padding-left: 16px;
+  }
+  body.rtl .side-toc ul a.active { padding-left: 12px; padding-right: 16px; }
+  .side-toc ul a.active::before { height: 16px; }
+  .side-toc ul a .num {
+    font: 600 11px/1 var(--mono); color: var(--text-faint);
+    flex: 0 0 auto;
+  }
+  .side-toc ul a.active .num { color: var(--green-light); }
+
+  /* CTA mini-card */
+  .side-cta {
+    background: linear-gradient(160deg, rgba(226,55,68,0.12), rgba(226,55,68,0.04));
+    border: 1px solid rgba(226,55,68,0.3);
+    border-radius: 16px; padding: 22px;
+    position: relative; overflow: hidden;
+  }
+  .side-cta::after {
+    content: ""; position: absolute; top: -40px; right: -40px;
+    width: 140px; height: 140px; border-radius: 999px;
+    background: radial-gradient(circle, rgba(226,55,68,0.18), transparent 70%);
+    pointer-events: none;
+  }
+  .side-cta .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    font: 600 11px/1 var(--mono); color: var(--red);
+    letter-spacing: 0.12em; text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .side-cta .badge .live-dot {
+    width: 8px; height: 8px; border-radius: 999px; background: var(--red);
+    box-shadow: 0 0 8px var(--red);
+    animation: livePulse 1.6s ease-out infinite;
+  }
+  @keyframes livePulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(226,55,68,0.6); }
+    50% { box-shadow: 0 0 0 6px rgba(226,55,68,0); }
+  }
+  .side-cta h4 { font-size: 17px; color: #fff; margin-bottom: 6px; line-height: 1.35; }
+  .side-cta p { color: var(--text-dim); font-size: 13px; line-height: 1.55; margin-bottom: 16px; }
+  .side-cta .channels { display: flex; flex-direction: column; gap: 8px; }
+  .side-cta .channel {
+    display: flex; align-items: center; gap: 12px;
+    padding: 11px 14px; border-radius: 10px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    transition: all .18s; color: #fff;
+    font-size: 13.5px; font-weight: 500;
+  }
+  .side-cta .channel:hover {
+    background: rgba(226,55,68,0.12);
+    border-color: rgba(226,55,68,0.4);
+    transform: translateX(2px);
+  }
+  body.rtl .side-cta .channel:hover { transform: translateX(-2px); }
+  .side-cta .channel .ic {
+    width: 30px; height: 30px; border-radius: 8px;
+    background: rgba(226,55,68,0.18); color: var(--red);
+    display: grid; place-items: center; flex: 0 0 30px;
+  }
+  .side-cta .channel .ic svg { width: 15px; height: 15px; }
+  .side-cta .channel .meta { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .side-cta .channel .meta strong { color: #fff; font-weight: 600; font-size: 13.5px; }
+  .side-cta .channel .meta small { color: var(--text-faint); font-size: 11px; font-family: var(--mono); margin-top: 2px; }
+
+  /* ---------- Bottom CTA ---------- */
+  .faq-end-cta {
+    margin-top: 60px; border-radius: 20px;
+    background:
+      radial-gradient(500px 200px at 80% 10%, rgba(0,200,83,0.12), transparent 70%),
+      linear-gradient(140deg, var(--surface) 0%, rgba(16,26,41,0.6) 100%);
+    border: 1px solid var(--border-2);
+    padding: 48px; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .faq-end-cta::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background:
+      linear-gradient(90deg, transparent 0, rgba(0,200,83,0.04) 40%, rgba(226,55,68,0.04) 60%, transparent 100%);
+  }
+  .faq-end-cta > * { position: relative; z-index: 1; }
+  .faq-end-cta .eyebrow { margin-bottom: 14px; }
+  .faq-end-cta h2 {
+    font-size: clamp(28px, 3vw, 38px); color: #fff; max-width: 640px; margin: 0 auto;
+    letter-spacing: -0.01em; line-height: 1.15; text-wrap: balance;
+  }
+  .faq-end-cta p {
+    color: var(--text-dim); font-size: 16px; line-height: 1.55;
+    margin-top: 14px; max-width: 560px; margin-left: auto; margin-right: auto;
+  }
+  .faq-end-cta .ctas {
+    margin-top: 28px; display: flex; gap: 12px;
+    justify-content: center; flex-wrap: wrap;
+  }
+  .faq-end-cta .btn { padding: 14px 22px; font-size: 14.5px; }
+  .faq-end-cta .btn-mono {
+    font-family: var(--mono); letter-spacing: 0.04em;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border-2);
+    color: #fff; display: inline-flex; align-items: center; gap: 10px;
+    padding: 14px 22px; border-radius: 10px; font-weight: 600; font-size: 14px;
+    transition: all .18s;
+  }
+  .faq-end-cta .btn-mono:hover { background: rgba(0,200,83,0.1); border-color: rgba(0,200,83,0.4); }
+  .faq-end-cta .btn-mono svg { width: 16px; height: 16px; }
+
+  /* ---------- Reveal animation ---------- */
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 980px) {
+    .faq-body .two-col { grid-template-columns: 1fr; gap: 32px; }
+    .faq-side { position: static; }
+    .faq-stats { grid-template-columns: 1fr 1fr; }
+    .faq-stats .stat:nth-child(2) { border-right: 0; }
+    .faq-stats .stat:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
+    body.rtl .faq-stats .stat:nth-child(2) { border-left: 0; }
+  }
+  @media (max-width: 640px) {
+    .faq-hero { padding: 50px 0 24px; }
+    .faq-stats .k { font-size: 22px; }
+    .faq-search-wrap { top: 56px; }
+    .faq-search input { font-size: 15px; padding: 12px 0; }
+    .faq-search .kbd { display: none; }
+    .faq-item summary { padding: 16px 50px 16px 16px; gap: 10px; font-size: 15px; }
+    .faq-q-num { font-size: 10px; padding: 5px 7px; }
+    .faq-body-content { margin-left: 0; padding: 0 16px 18px; }
+    body.rtl .faq-body-content { margin-right: 0; }
+    .cat-head .titles h2 { font-size: 19px; }
+    .cat-head .ic-wrap { width: 38px; height: 38px; flex-basis: 38px; }
+    .faq-end-cta { padding: 32px 22px; }
+  }
+</style>
+</head>
+<body data-base="">
+<div id="nav-slot"></div>
+
+<main>
+
+  <!-- ===================== HERO ===================== -->
+  <section class="faq-hero">
+    <div class="container">
+      <div class="breadcrumbs reveal">
+        <a href="index.html" data-i18n="pg.crumb.home">Accueil</a>
+        <span>/</span>
+        <span data-i18n="nav.faq">FAQ</span>
+      </div>
+      <span class="eyebrow reveal">
+        <span class="dot"></span>
+        <span data-i18n="faq.eyebrow">Centre d'aide</span>
+      </span>
+      <h1 class="reveal" data-i18n-html="faq.title">Une question ? Nous avons probablement la <span class="accent-g">réponse</span>.</h1>
+      <p class="sub reveal" data-i18n="faq.sub">Plus de 850 000 utilisateurs nous font confiance. Voici les questions qu'ils nous posent le plus souvent.</p>
+
+      <!-- Stats strip -->
+      <div class="faq-stats reveal">
+        <div class="stat">
+          <div class="k" data-i18n="faq.stat1.k">4 min</div>
+          <div class="l" data-i18n="faq.stat1.l">Temps de réponse moyen</div>
+        </div>
+        <div class="stat">
+          <div class="k" data-i18n="faq.stat2.k">98%</div>
+          <div class="l" data-i18n="faq.stat2.l">Questions résolues au 1er échange</div>
+        </div>
+        <div class="stat">
+          <div class="k" data-i18n="faq.stat3.k">24/7</div>
+          <div class="l" data-i18n="faq.stat3.l">Support multilingue</div>
+        </div>
+        <div class="stat">
+          <div class="k" data-i18n="faq.stat4.k">FR · AR · EN</div>
+          <div class="l" data-i18n="faq.stat4.l">Langues supportées</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== STICKY SEARCH ===================== -->
+  <div class="faq-search-wrap">
+    <div class="container">
+      <div class="faq-search" id="faqSearchWrap">
+        <svg class="search-ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="faqSearch" type="search" data-i18n-attr="placeholder:faq.search.ph" placeholder="Rechercher une question…" autocomplete="off" spellcheck="false">
+        <span class="kbd" id="faqKbd">/</span>
+        <button class="clear" id="faqClear" type="button" aria-label="Clear">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="faq-cats" id="faqCats">
+        <button class="cat-pill active" data-cat="all">
+          <span class="ic">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg>
+          </span>
+          <span data-i18n="faq.all">Tout</span>
+          <span class="count" id="count-all">24</span>
+        </button>
+        <button class="cat-pill" data-cat="start">
+          <span class="ic">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor"/></svg>
+          </span>
+          <span data-i18n="faq.cat.start">Démarrer</span>
+          <span class="count">4</span>
+        </button>
+        <button class="cat-pill" data-cat="cards">
+          <span class="ic">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 11h20M6 16h3"/></svg>
+          </span>
+          <span data-i18n="faq.cat.cards">Cartes</span>
+          <span class="count">4</span>
+        </button>
+        <button class="cat-pill" data-cat="transfers">
+          <span class="ic">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h14l-3-3M19 15H5l3 3"/></svg>
+          </span>
+          <span data-i18n="faq.cat.transfers">Transferts</span>
+          <span class="count">4</span>
+        </button>
+        <button class="cat-pill" data-cat="bills">
+          <span class="ic">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3l6 6v11a1 1 0 01-1 1H5a1 1 0 01-1-1V4a1 1 0 011-1h9z"/><path d="M14 3v6h6M9 14h6M9 17h4"/></svg>
+          </span>
+          <span data-i18n="faq.cat.bills">Recharge & Factures</span>
+          <span class="count">4</span>
+        </button>
+        <button class="cat-pill" data-cat="nfc">
+          <span class="ic">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12a7 7 0 0114 0M8 12a4 4 0 018 0M11 12a1 1 0 012 0v8h-2v-8z"/></svg>
+          </span>
+          <span data-i18n="faq.cat.nfc">NFC & Paiements</span>
+          <span class="count">4</span>
+        </button>
+        <button class="cat-pill" data-cat="security">
+          <span class="ic">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
+          </span>
+          <span data-i18n="faq.cat.security">Sécurité</span>
+          <span class="count">4</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== BODY ===================== -->
+  <section class="faq-body">
+    <div class="container two-col">
+
+      <!-- LEFT: FAQ groups -->
+      <div class="faq-main">
+
+        <!-- 1. Démarrer -->
+        <div class="cat-group reveal" id="cat-start" data-cat="start">
+          <div class="cat-head">
+            <span class="ic-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor"/></svg>
+            </span>
+            <div class="titles">
+              <span class="eyebrow-tag">01 / 06</span>
+              <h2 data-i18n="faq.cat.start">Démarrer</h2>
+              <div class="desc" data-i18n="faq.cat.start.d">Création de compte & KYC</div>
+            </div>
+            <span class="num">4</span>
+          </div>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary><span class="faq-q-num">01</span><span class="faq-q-text" data-i18n="faq.q.start1.q">Comment créer un compte Selek Cash ?</span></summary>
+              <div class="faq-body-content"><p data-i18n="faq.q.start1.a">Téléchargez l'application…</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="faq-q-num">02</span><span class="faq-q-text" data-i18n="faq.q.start2.q">Quels documents sont nécessaires pour le KYC ?</span></summary>
+              <div class="faq-body-content"><p data-i18n="faq.q.start2.a">Une pièce d'identité valide…</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="faq-q-num">03</span><span class="faq-q-text" data-i18n="faq.q.start3.q">Combien coûte l'ouverture d'un compte ?</span></summary>
+              <div class="faq-body-content"><p data-i18n="faq.q.start3.a">L'ouverture est 100% gratuite…</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="faq-q-num">04</span><span class="faq-q-text" data-i18n="faq.q.start4.q">Mon compte fonctionne-t-il sans connexion 4G ?</span></summary>
+              <div class="faq-body-content"><p data-i18n="faq.q.start4.a">L'application nécessite une connexion…</p></div>
+            </details>
+          </div>
+        </div>
+
+        <!-- 2. Cartes -->
+        <div class="cat-group reveal" id="cat-cards" data-cat="cards">
+          <div class="cat-head">
+            <span class="ic-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 11h20M6 16h3"/></svg>
+            </span>
+            <div class="titles">
+              <span class="eyebrow-tag">02 / 06</span>
+              <h2 data-i18n="faq.cat.cards">Cartes</h2>
+              <div class="desc" data-i18n="faq.cat.cards.d">CIB, Edahabia & virtuelles</div>
+            </div>
+            <span class="num">4</span>
+          </div>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary><span class="faq-q-num">05</span><span class="faq-q-text" data-i18n="faq.q.cards1.q">CIB vs Edahabia ?</span></summary>
+              <div class="faq-body-content"><p data-i18n="faq.q.cards1.a">CIB fonctionne…</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="faq-q-num">06</span><span class="faq-q-text" data-i18n="faq.q.cards2.q">Comment commander une carte physique ?</span></summary>
+              <div class="faq-body-content"><p data-i18n="faq.q.cards2.a">Dans l'application…</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="faq-q-num">07</span><span class="faq-q-text" data-i18n="faq.q.cards3.q">Carte virtuelle pour mes achats en ligne ?</span></summary>
+              <div class="faq-body-content"><p data-i18n="faq.q.cards3.a">Oui, créez instantanément…</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="faq-q-num">08</span><span class="faq-q-text" data-i18n="faq.q.cards4.q">Que faire si je perds ma carte ?</span></summary>
+              <div class="faq-body-content"><p data-i18n="faq.q.cards4.a">Bloquez-la immédiatement…</p></div>
+            </details>
+          </div>
+        </div>
+
+        <!-- 3. Transferts -->
+        <div class="cat-group reveal" id="cat-transfers" data-cat="transfers">
+          <div class="cat-head">
+            <span class="ic-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h14l-3-3M19 15H5l3 3"/></svg>
+            </span>
+            <div class="titles">
+              <span class="eyebrow-tag">03 / 06</span>
+              <h2 data-i18n="faq.cat.transfers">Transferts</h2>
+              <div class="desc" data-i18n="faq.cat.transfers.d">Envoyer & recevoir des DZD</div>
+            </div>
+            <span class="num">4</span>
+          </div>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary><span class="faq-q-num">09</span><span class="faq-q-text" data-i18n="faq.q.tx1.q">Les transferts sont-ils instantanés ?</span></summary>
+              <div class="faq-body-content"><p data-i18n="faq.q.tx1.a">Oui, instantanés et gratuits…</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="faq-q-num">10</span><span class="faq-q-text" data-i18n="faq.q.tx2.q">Frais pour envoyer à une autre banque ?</span></summary>
+              <div class="faq-body-content"><p data-i18n="faq.q.tx2.a">Vers une banque algérienne…</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="faq-q-num">11</span><span class="faq-q-text" data-i18n="faq.q.tx3.q">Limite de transfert quotidienne ?</span></summary>
+              <div class="faq-body-content"><p data-i18n="faq.q.tx3.a">Compte standard…</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="faq-q-num">12</span><span class="faq-q-text" data-i18n="faq.q.tx4.q">Recevoir un virement de l'étranger ?</span></summary>
+              <div class="faq-body-content"><p data-i18n="faq.q.tx4.a">Les transferts internationaux…</p></div>
+            </details>
+          </div>
+        </div>
+
+        <!-- 4. Recharge & Factures -->
+        <div class="cat-group reveal" id="cat-bills" data-cat="bills">
+          <div class="cat-head yellow">
+            <span class="ic-wrap yellow">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3l6 6v11a1 1 0 01-1 1H5a1 1 0 01-1-1V4a1 1 0 011-1h9z"/><path d="M14 3v6h6M9 14h6M9 17h4"/></svg>
+            </span>
+            <div class="titles">
+              <span class="eyebrow-tag">04 / 06</span>
+              <h2 data-i18n="faq.cat.bills">Recharge & Factures</h2>
+              <div class="desc" data-i18n="faq.cat.bills.d">Mobilis, Djezzy, Sonelgaz…</div>
+            </div>
+            <span class="num">4</span>
+          </div>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary><span class="faq-q-num yellow">13</span><span class="faq-q-text" data-i18n="faq.q.bill1.q">Quels opérateurs télécoms ?</span></summary>
+              <div class="faq-body-content"><p data-i18n="faq.q.bill1.a">Les trois opérateurs…</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="faq-q-num yellow">14</span><span class="faq-q-text" data-i18n="faq.q.bill2.q">Sonelgaz et SEAAL ?</span></summary>
+              <div class="faq-body-content"><p data-i18n="faq.q.bill2.a">Oui, scannez le QR code…</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="faq-q-num yellow">15</span><span class="faq-q-text" data-i18n="faq.q.bill3.q">Factures payées immédiatement ?</span></summary>
+              <div class="faq-body-content"><p data-i18n="faq.q.bill3.a">Pour Mobilis, Djezzy…</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="faq-q-num yellow">16</span><span class="faq-q-text" data-i18n="faq.q.bill4.q">Programmer un paiement récurrent ?</span></summary>
+              <div class="faq-body-content"><p data-i18n="faq.q.bill4.a">Oui, activez Auto-Pay…</p></div>
+            </details>
+          </div>
+        </div>
+
+        <!-- 5. NFC -->
+        <div class="cat-group reveal" id="cat-nfc" data-cat="nfc">
+          <div class="cat-head">
+            <span class="ic-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12a7 7 0 0114 0M8 12a4 4 0 018 0M11 12a1 1 0 012 0v8h-2v-8z"/></svg>
+            </span>
+            <div class="titles">
+              <span class="eyebrow-tag">05 / 06</span>
+              <h2 data-i18n="faq.cat.nfc">NFC & Paiements</h2>
+              <div class="desc" data-i18n="faq.cat.nfc.d">Paiement sans contact</div>
+            </div>
+            <span class="num">4</span>
+          </div>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary><span class="faq-q-num">17</span><span class="faq-q-text" data-i18n="faq.q.nfc1.q">Mon téléphone est-il compatible NFC ?</span></summary>
+              <div class="faq-body-content"><p data-i18n="faq.q.nfc1.a">Tous les iPhone…</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="faq-q-num">18</span><span class="faq-q-text" data-i18n="faq.q.nfc2.q">Où payer en sans contact en Algérie ?</span></summary>
+              <div class="faq-body-content"><p data-i18n="faq.q.nfc2.a">Chez tous les commerçants…</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="faq-q-num">19</span><span class="faq-q-text" data-i18n="faq.q.nfc3.q">Limite de paiement NFC ?</span></summary>
+              <div class="faq-body-content"><p data-i18n="faq.q.nfc3.a">Jusqu'à 5 000 DZD…</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="faq-q-num">20</span><span class="faq-q-text" data-i18n="faq.q.nfc4.q">NFC sans connexion internet ?</span></summary>
+              <div class="faq-body-content"><p data-i18n="faq.q.nfc4.a">Oui, le paiement NFC fonctionne hors-ligne…</p></div>
+            </details>
+          </div>
+        </div>
+
+        <!-- 6. Sécurité -->
+        <div class="cat-group reveal" id="cat-security" data-cat="security">
+          <div class="cat-head red">
+            <span class="ic-wrap red">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
+            </span>
+            <div class="titles">
+              <span class="eyebrow-tag">06 / 06</span>
+              <h2 data-i18n="faq.cat.security">Sécurité</h2>
+              <div class="desc" data-i18n="faq.cat.security.d">2FA, fraude & confidentialité</div>
+            </div>
+            <span class="num">4</span>
+          </div>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary><span class="faq-q-num red">21</span><span class="faq-q-text" data-i18n="faq.q.sec1.q">Activer la 2FA ?</span></summary>
+              <div class="faq-body-content"><p data-i18n="faq.q.sec1.a">Réglages → Sécurité → 2FA…</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="faq-q-num red">22</span><span class="faq-q-text" data-i18n="faq.q.sec2.q">Téléphone volé, que faire ?</span></summary>
+              <div class="faq-body-content"><p data-i18n="faq.q.sec2.a">Connectez-vous depuis un autre appareil…</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="faq-q-num red">23</span><span class="faq-q-text" data-i18n="faq.q.sec3.q">Signaler une fraude ?</span></summary>
+              <div class="faq-body-content"><p data-i18n="faq.q.sec3.a">Dans l'app…</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="faq-q-num red">24</span><span class="faq-q-text" data-i18n="faq.q.sec4.q">Mes données sont-elles vendues ?</span></summary>
+              <div class="faq-body-content"><p data-i18n="faq.q.sec4.a">Jamais…</p></div>
+            </details>
+          </div>
+        </div>
+
+        <!-- Empty state -->
+        <div class="faq-empty" id="faqEmpty">
+          <div class="ic-wrap">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v3M11 14h.01"/></svg>
+          </div>
+          <h3 data-i18n="faq.search.empty">Aucune réponse trouvée. Essayez d'autres mots-clés ou contactez-nous.</h3>
+          <p id="faqEmptyHint">—</p>
+        </div>
+
+        <!-- Bottom CTA -->
+        <div class="faq-end-cta reveal">
+          <span class="eyebrow"><span class="dot"></span><span data-i18n="faq.eyebrow">Centre d'aide</span></span>
+          <h2 data-i18n="faq.cta.h">Vous n'avez pas trouvé votre réponse ?</h2>
+          <p data-i18n="faq.cta.p">Notre équipe support répond en moyenne sous 4 minutes, en français, arabe et tamazight. Disponible 24h/24, 7j/7.</p>
+          <div class="ctas">
+            <a href="index.html#assistance" class="btn btn-primary btn-lg">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+              <span data-i18n="faq.cta.chat">Discuter avec un agent</span>
+            </a>
+            <a href="tel:3020" class="btn-mono">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13 1 .37 1.96.72 2.88a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.2-1.29a2 2 0 0 1 2.11-.45c.92.35 1.88.59 2.88.72A2 2 0 0 1 22 16.92z"/></svg>
+              <span data-i18n="faq.cta.call">Appeler le 3020</span>
+            </a>
+            <a href="mailto:abus@selekcash.com" class="btn-mono">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>
+              <span data-i18n="faq.cta.email">abus@selekcash.com</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT: Sticky sidebar -->
+      <aside class="faq-side">
+        <div class="side-toc">
+          <h4 data-i18n="faq.cat.start">Catégories</h4>
+          <ul id="tocList">
+            <li><a href="#cat-start" data-toc="cat-start"><span data-i18n="faq.cat.start">Démarrer</span><span class="num">04</span></a></li>
+            <li><a href="#cat-cards" data-toc="cat-cards"><span data-i18n="faq.cat.cards">Cartes</span><span class="num">04</span></a></li>
+            <li><a href="#cat-transfers" data-toc="cat-transfers"><span data-i18n="faq.cat.transfers">Transferts</span><span class="num">04</span></a></li>
+            <li><a href="#cat-bills" data-toc="cat-bills"><span data-i18n="faq.cat.bills">Recharge & Factures</span><span class="num">04</span></a></li>
+            <li><a href="#cat-nfc" data-toc="cat-nfc"><span data-i18n="faq.cat.nfc">NFC & Paiements</span><span class="num">04</span></a></li>
+            <li><a href="#cat-security" data-toc="cat-security"><span data-i18n="faq.cat.security">Sécurité</span><span class="num">04</span></a></li>
+          </ul>
+        </div>
+
+        <div class="side-cta">
+          <span class="badge"><span class="live-dot"></span><span>3020</span></span>
+          <h4 data-i18n="faq.cta.h">Vous n'avez pas trouvé votre réponse ?</h4>
+          <p data-i18n="faq.cta.p">Notre équipe support répond en moyenne sous 4 minutes.</p>
+          <div class="channels">
+            <a href="index.html#assistance" class="channel">
+              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></span>
+              <div class="meta"><strong data-i18n="faq.cta.chat">Chat live</strong><small>FR · AR · EN</small></div>
+            </a>
+            <a href="tel:3020" class="channel">
+              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13 1 .37 1.96.72 2.88a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.2-1.29a2 2 0 0 1 2.11-.45c.92.35 1.88.59 2.88.72A2 2 0 0 1 22 16.92z"/></svg></span>
+              <div class="meta"><strong data-i18n="faq.cta.call">Appeler le 3020</strong><small>24/7</small></div>
+            </a>
+            <a href="mailto:abus@selekcash.com" class="channel">
+              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg></span>
+              <div class="meta"><strong>Email</strong><small>abus@selekcash.com</small></div>
+            </a>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </section>
+
+</main>
+
+<div id="footer-slot"></div>
+<div id="modal-slot"></div>
+
+<script src="i18n.js?v=4"></script>
+<script src="chrome.js?v=3"></script>
+<script>
+(function() {
+  // ========== Reveal on scroll ==========
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // ========== Search ==========
+  const wrap   = document.getElementById('faqSearchWrap');
+  const input  = document.getElementById('faqSearch');
+  const clearB = document.getElementById('faqClear');
+  const empty  = document.getElementById('faqEmpty');
+  const emptyHint = document.getElementById('faqEmptyHint');
+  const cats   = document.querySelectorAll('.cat-pill');
+  const groups = document.querySelectorAll('.cat-group');
+
+  let activeCat = 'all';
+
+  function escapeRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+
+  function highlight(el, q) {
+    // strip existing marks
+    el.querySelectorAll('mark.faq-mark').forEach(m => {
+      const t = document.createTextNode(m.textContent);
+      m.parentNode.replaceChild(t, m);
+      el.normalize();
+    });
+    if (!q) return;
+    const re = new RegExp(escapeRe(q), 'ig');
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+    const nodes = []; let n;
+    while ((n = walker.nextNode())) { if (n.nodeValue.trim()) nodes.push(n); }
+    nodes.forEach(node => {
+      const text = node.nodeValue;
+      if (!re.test(text)) return;
+      re.lastIndex = 0;
+      const frag = document.createDocumentFragment();
+      let last = 0, m;
+      while ((m = re.exec(text)) !== null) {
+        if (m.index > last) frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+        const mark = document.createElement('mark');
+        mark.className = 'faq-mark';
+        mark.textContent = m[0];
+        frag.appendChild(mark);
+        last = m.index + m[0].length;
+      }
+      if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+      node.parentNode.replaceChild(frag, node);
+    });
+  }
+
+  function applyFilter() {
+    const q = input.value.trim().toLowerCase();
+    wrap.classList.toggle('has-query', q.length > 0);
+    let totalVisible = 0;
+
+    groups.forEach(group => {
+      const cat = group.dataset.cat;
+      const catMatch = (activeCat === 'all' || cat === activeCat);
+      let groupVisible = 0;
+
+      group.querySelectorAll('.faq-item').forEach(item => {
+        const text = item.textContent.toLowerCase();
+        const qMatch = !q || text.includes(q);
+        const visible = catMatch && qMatch;
+        item.style.display = visible ? '' : 'none';
+        if (visible) groupVisible++;
+
+        // open + highlight matched items, close & clear on no-query
+        const body = item.querySelector('.faq-body-content');
+        if (q && visible) {
+          item.open = true;
+          highlight(body, q);
+          highlight(item.querySelector('.faq-q-text'), q);
+        } else {
+          if (!q) item.open = false;
+          highlight(body, '');
+          highlight(item.querySelector('.faq-q-text'), '');
+        }
+      });
+
+      group.style.display = (catMatch && groupVisible > 0) ? '' : 'none';
+      totalVisible += groupVisible;
+    });
+
+    if (empty) {
+      empty.style.display = totalVisible === 0 ? 'block' : 'none';
+      if (totalVisible === 0 && q) {
+        emptyHint.textContent = '"' + input.value + '"';
+      }
+    }
+  }
+
+  input.addEventListener('input', applyFilter);
+  clearB.addEventListener('click', () => {
+    input.value = ''; applyFilter(); input.focus();
+  });
+
+  // ========== Category pills ==========
+  cats.forEach(pill => {
+    pill.addEventListener('click', () => {
+      cats.forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      activeCat = pill.dataset.cat;
+      applyFilter();
+      // scroll to top of results
+      if (activeCat !== 'all') {
+        const t = document.getElementById('cat-' + activeCat);
+        if (t) {
+          const y = t.getBoundingClientRect().top + window.scrollY - 160;
+          window.scrollTo({ top: y, behavior: 'smooth' });
+        }
+      }
+    });
+  });
+
+  // ========== TOC scroll-spy ==========
+  const tocLinks = document.querySelectorAll('#tocList a');
+  tocLinks.forEach(a => {
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      const id = a.getAttribute('href').slice(1);
+      const target = document.getElementById(id);
+      if (target) {
+        const y = target.getBoundingClientRect().top + window.scrollY - 160;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+        // also activate the matching pill
+        const cat = id.replace('cat-', '');
+        cats.forEach(p => p.classList.toggle('active', p.dataset.cat === cat));
+        activeCat = cat;
+        applyFilter();
+      }
+    });
+  });
+
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const id = e.target.id;
+        tocLinks.forEach(a => a.classList.toggle('active', a.dataset.toc === id));
+      }
+    });
+  }, { rootMargin: '-30% 0px -55% 0px' });
+  groups.forEach(g => spy.observe(g));
+
+  // ========== Keyboard shortcuts ==========
+  document.addEventListener('keydown', (e) => {
+    // "/" focuses search (unless typing in another field)
+    if (e.key === '/' && document.activeElement !== input && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) {
+      e.preventDefault();
+      input.focus();
+      input.select();
+    }
+    // Escape clears
+    if (e.key === 'Escape' && document.activeElement === input) {
+      input.value = ''; applyFilter(); input.blur();
+    }
+  });
+
+  // mac vs other kbd hint
+  const isMac = /Mac|iPhone|iPad/.test(navigator.platform);
+  const kbd = document.getElementById('faqKbd');
+  if (kbd) kbd.textContent = isMac ? '/' : '/';
+
+  // ========== Initial state ==========
+  applyFilter();
+})();
+</script>
+</body>
+</html>

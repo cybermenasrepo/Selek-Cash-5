@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Historique complet — SELEK Cash</title>
+<link rel="stylesheet" href="../styles.css?v=4">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body data-base="../">
+<div id="nav-slot"></div>
+
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumbs"><a href="../index.html" data-i18n="pg.crumb.home">Accueil</a> <span>/</span> <a href="../index.html#features" data-i18n="pg.crumb.features">Fonctionnalités</a> <span>/</span> <span data-i18n="ft.hist.crumb">Historique complet</span></div>
+      <span class="eyebrow"><span class="dot"></span><span data-i18n="ft.hist.eyebrow">Historique complet</span></span>
+      <h1 data-i18n-html="ft.hist.h1">Toutes vos transactions, <span class="accent-g">archivées et consultables</span></h1>
+      <p class="sub" data-i18n="ft.hist.sub">Visualisation, filtres, export PDF et conservation de 5 ans — conforme à la réglementation algérienne.</p>
+    </div>
+  </section>
+  <section class="page-body">
+    <div class="container two-col">
+      <div class="prose"><h3 data-i18n="ft.hist.h3a">Visualisation et filtres</h3>
+  <p data-i18n-html="ft.hist.p1">L'application vous permet de trier vos opérations par <strong>date</strong>, <strong>catégorie</strong> (facture, impôts, taxes, etc.) ou <strong>montant</strong> pour mieux suivre vos dépenses.</p>
+  <h3 data-i18n="ft.hist.h3b">Export PDF</h3>
+  <p data-i18n="ft.hist.p2">C'est le format standard pour vos relevés mensuels. Il est indispensable pour vos dossiers administratifs ou pour prouver un paiement.</p>
+  <h3 data-i18n="ft.hist.h3c">Conservation de 5 ans</h3>
+  <p data-i18n-html="ft.hist.p3">En Algérie, le Code monétaire et financier impose aux applications de paiement de conserver les documents relatifs à vos transactions pendant <strong>au moins 5 ans</strong> après la clôture du compte ou l'opération, notamment pour la lutte contre le blanchiment.</p>
+  <ul>
+    <li data-i18n="ft.hist.li1">Filtres multi-critères (date, catégorie, montant, bénéficiaire).</li>
+    <li data-i18n="ft.hist.li2">Export PDF en un clic.</li>
+    <li data-i18n="ft.hist.li3">Archivage automatique et sécurisé.</li>
+    <li data-i18n="ft.hist.li4">Conformité Loi algérienne sur les paiements électroniques.</li>
+  </ul>
+        <div style="margin-top:32px; display:flex; gap:12px; flex-wrap:wrap;">
+          <button class="btn btn-primary btn-lg" onclick="openAuth('signup')" data-i18n="pg.cta.open">Ouvrir un compte →</button>
+          <a class="btn btn-ghost btn-lg" href="../index.html#features" data-i18n="pg.cta.other-ft">Autres fonctionnalités</a>
+        </div>
+      </div>
+      <aside>
+        <div class="sidecard">
+          <h4 data-i18n="pg.side.features">Fonctionnalités</h4>
+          <ul><li><a class="active" href="historique.html" data-i18n="pg.side.hist">Historique complet</a></li><li><a class="" href="alertes.html" data-i18n="pg.side.alert">Alertes intelligentes</a></li><li><a class="" href="qr-pay.html" data-i18n="pg.side.qr">QR Pay SATIM</a></li></ul>
+        </div>
+        <div class="pg-phone" style="margin-top:20px;">
+  <div class="pp-status">
+    <span class="pp-time">9:41</span>
+    <span class="pp-icons"><span>5G</span><span class="pp-bat"><span class="fill"></span></span></span>
+  </div>
+  <div class="pp-body">
+    <div class="pp-appbar">
+      <span class="pp-back">‹</span>
+      <span class="pp-brand"><span class="dot"></span>SELEK · Historique</span>
+      <span class="pp-more">···</span>
+    </div>
+    <div class="pg-preview">
+  <div class="pv-label">History · Filters</div>
+  <div class="pv-title" data-i18n="ft.hist.crumb">Historique complet</div>
+  <div class="pv-stage">
+    <div class="pv-row"><span class="pv-chip">Mars 2025</span><span class="pv-chip y">Factures</span></div>
+    <div class="pv-line"><span><strong>Sonelgaz</strong><br><span class="pv-mut">12 mars</span></span><span class="amt neg">−3,240</span></div>
+    <div class="pv-line"><span><strong>Amina K.</strong><br><span class="pv-mut">08 mars</span></span><span class="amt">+5,000</span></div>
+    <div class="pv-line"><span><strong>Vignette</strong><br><span class="pv-mut">03 mars</span></span><span class="amt neg">−4,000</span></div>
+    <div class="pv-line"><span><strong>Café Bd.</strong><br><span class="pv-mut">01 mars</span></span><span class="amt neg">−1,250</span></div>
+    <div class="pv-row" style="margin-top:auto;"><span class="pv-chip">Export PDF</span><span class="pv-chip r">Archive 5 ans</span></div>
+  </div>
+</div>
+    <div class="pp-tabbar">
+      <div class="tab"><span class="ico"></span>Accueil</div>
+      <div class="tab active"><span class="ico"></span>Payer</div>
+      <div class="tab"><span class="ico"></span>Historique</div>
+      <div class="tab"><span class="ico"></span>Compte</div>
+    </div>
+  </div>
+</div>
+      </aside>
+    </div>
+  </section>
+</main>
+<div id="footer-slot"></div>
+<div id="modal-slot"></div>
+<script src="../i18n.js?v=3"></script>
+<script src="../chrome.js?v=3"></script>
+</body>
+</html>

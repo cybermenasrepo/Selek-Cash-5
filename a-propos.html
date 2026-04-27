@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>À Propos — SELEK Cash</title>
+<link rel="stylesheet" href="styles.css?v=5">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  .about-hero { padding: 80px 0 40px; }
+  .about-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: start; }
+  @media (max-width: 900px) { .about-grid { grid-template-columns: 1fr; } }
+  .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 40px 0 8px; }
+  @media (max-width: 800px) { .stat-grid { grid-template-columns: repeat(2, 1fr); } }
+  .stat-card { background: var(--surface-2); border: 1px solid var(--border-2); border-radius: 16px; padding: 20px; }
+  .stat-card .num { font-size: 36px; font-weight: 800; color: var(--green-light); line-height: 1; }
+  .stat-card .lbl { margin-top: 8px; color: var(--text-dim); font-size: 14px; }
+  .pillar-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 24px; }
+  @media (max-width: 900px) { .pillar-grid { grid-template-columns: 1fr; } }
+  .pillar { background: var(--surface); border: 1px solid var(--border-2); border-radius: 18px; padding: 24px; }
+  .pillar .ic { width: 44px; height: 44px; border-radius: 12px; background: rgba(0,200,83,0.12); display: grid; place-items: center; font-size: 22px; margin-bottom: 14px; }
+  .pillar.red .ic { background: rgba(226,55,68,0.14); }
+  .pillar h4 { font-size: 18px; margin-bottom: 6px; }
+  .pillar p { color: var(--text-dim); font-size: 14px; line-height: 1.55; }
+  .section-h { font-size: 28px; margin-bottom: 8px; }
+  .section-sub { color: var(--text-dim); max-width: 640px; }
+  .mission-card { background: linear-gradient(135deg, rgba(0,200,83,0.12), rgba(226,55,68,0.08)); border: 1px solid var(--border-2); border-radius: 20px; padding: 32px; }
+  .mission-card h3 { font-size: 22px; margin-bottom: 10px; }
+  .mission-card p { color: var(--text-dim); line-height: 1.65; }
+</style>
+</head>
+<body data-base="./">
+<div id="nav-slot"></div>
+
+<main>
+  <section class="page-hero about-hero">
+    <div class="container">
+      <div class="breadcrumbs"><a href="index.html" data-i18n="pg.crumb.home">Accueil</a> <span>/</span> <span data-i18n="about.crumb">À Propos</span></div>
+      <span class="eyebrow"><span class="dot"></span><span data-i18n="about.eyebrow">Notre histoire</span></span>
+      <h1 data-i18n-html="about.h1">Le <span class="accent-g">paiement numérique</span> au service des <span class="accent-r">Algériens</span></h1>
+      <p class="sub" data-i18n="about.sub">Nous construisons l'infrastructure financière mobile que l'Algérie mérite — inclusive, sécurisée et pensée localement.</p>
+    </div>
+  </section>
+
+  <section class="page-body" style="padding-top: 16px;">
+    <div class="container">
+
+      <!-- Mission -->
+      <div class="about-grid">
+        <div>
+          <h2 class="section-h" data-i18n="about.mission.h">Notre mission</h2>
+          <p class="section-sub" style="margin-bottom:20px;" data-i18n="about.mission.sub">Démocratiser l'accès aux services financiers numériques en Algérie. Que vous soyez à Alger, à Tamanrasset ou au village, Selek Cash vous donne les mêmes outils — simples, rapides, sans frontières.</p>
+          <div class="mission-card">
+            <h3 data-i18n="about.mission.card.h">Un portefeuille, pour toute l'Algérie.</h3>
+            <p data-i18n="about.mission.card.p">Fondée en 2024 à Bordj Bou Arreridj, Selek Cash est née d'un constat simple : trop d'Algériens n'ont pas accès à un compte bancaire ou doivent attendre des heures pour payer une facture. Avec le soutien d'Algérie Poste, de SATIM et des opérateurs publics, nous avons bâti une application qui transforme le smartphone en agence bancaire.</p>
+          </div>
+
+          <div class="stat-grid">
+            <div class="stat-card"><div class="num">1.2M+</div><div class="lbl" data-i18n="about.stat1.l">Utilisateurs actifs</div></div>
+            <div class="stat-card"><div class="num">58</div><div class="lbl" data-i18n="about.stat2.l">Wilayas couvertes</div></div>
+            <div class="stat-card"><div class="num">15+</div><div class="lbl" data-i18n="about.stat3.l">Partenaires publics</div></div>
+            <div class="stat-card"><div class="num">99.9%</div><div class="lbl" data-i18n="about.stat4.l">Disponibilité</div></div>
+          </div>
+        </div>
+
+        <aside>
+          <div class="sidecard">
+            <h4 data-i18n="about.brief.h">En bref</h4>
+            <ul>
+              <li data-i18n-html="about.brief.l1"><strong>Fondation</strong> — 2024</li>
+              <li data-i18n-html="about.brief.l2"><strong>Siège social</strong> — Bordj Bou Arreridj 34000</li>
+              <li data-i18n-html="about.brief.l3"><strong>Équipe</strong> — 42 collaborateurs</li>
+              <li data-i18n-html="about.brief.l4"><strong>Agrément</strong> — Banque d'Algérie</li>
+              <li data-i18n-html="about.brief.l5"><strong>Partenaires</strong> — Algérie Poste, SATIM, Sonelgaz, ADE, DGI</li>
+            </ul>
+          </div>
+          <div class="about-hq" role="img" aria-label="Siège SELEK Cash — Alger">
+  <div class="about-hq-img">
+    <img src="assets/about/hq-building.svg" alt="" aria-hidden="true"/>
+    <div class="about-hq-overlay"></div>
+    <div class="about-hq-logo">
+      <span class="ahq-mark"></span>
+      <span class="ahq-wordmark">SELEK<span class="cash">CASH</span></span>
+    </div>
+  </div>
+  <div class="about-hq-caption">
+    <span class="hq-pin"></span>
+    <span data-i18n="about.hq.caption">Siège social SELEK Cash — BBA, Algérie</span>
+  </div>
+</div>
+        </aside>
+      </div>
+
+      <!-- Pillars -->
+      <div style="margin-top: 72px;">
+        <h2 class="section-h" data-i18n="about.values.h">Nos valeurs</h2>
+        <p class="section-sub" data-i18n="about.values.sub">Trois principes qui guident chaque décision produit et chaque ligne de code.</p>
+        <div class="pillar-grid">
+          <div class="pillar">
+            <div class="ic">🇩🇿</div>
+            <h4 data-i18n="about.v1.h">100% Algérien</h4>
+            <p data-i18n="about.v1.p">Serveurs en Algérie, équipe en Algérie, conformité à la réglementation de la Banque d'Algérie. Vos données ne quittent jamais le territoire.</p>
+          </div>
+          <div class="pillar red">
+            <div class="ic">🔒</div>
+            <h4 data-i18n="about.v2.h">Sécurité avant tout</h4>
+            <p data-i18n="about.v2.p">Chiffrement de bout en bout, authentification biométrique, conformité PCI-DSS. Chaque transaction est signée et auditée.</p>
+          </div>
+          <div class="pillar">
+            <div class="ic">⚡</div>
+            <h4 data-i18n="about.v3.h">Simple et rapide</h4>
+            <p data-i18n="about.v3.p">Une interface en trois langues (FR, عربي, EN), des transferts en moins de 3 secondes, un support humain disponible 7j/7.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Company narrative -->
+      <div style="margin-top: 72px;">
+        <h2 class="section-h" data-i18n="about.co.h">À propos de SELEK Cash</h2>
+        <p class="section-sub" style="margin-bottom: 28px;" data-i18n="about.co.sub">Une entreprise algérienne engagée à transformer la manière dont des millions de personnes gèrent leur argent au quotidien.</p>
+
+        <div class="mission-card" style="margin-bottom: 32px;">
+          <h3 data-i18n-html="about.co.card.h">Une startup <span class="accent-g">100 % algérienne</span> qui réinvente le paiement numérique.</h3>
+          <p style="margin-top: 12px;" data-i18n="about.co.card.p1">SELEK Cash est né d'un constat simple : des millions d'Algériens font encore la queue pour payer leurs factures ou envoyer de l'argent. Notre mission est de rendre chaque transaction aussi simple qu'un message — instantanée, sécurisée, et accessible à tous.</p>
+          <p style="margin-top: 12px;" data-i18n="about.co.card.p2">Construite dès le départ pour être 100 % conforme aux réglementations de la Banque d'Algérie, SELEK Cash s'appuie sur une infrastructure technique de pointe et une équipe passionnée par l'inclusion financière.</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;">
+          <div class="pillar">
+            <div class="ic">🎯</div>
+            <h4 data-i18n="about.p1.h">Notre mission</h4>
+            <p data-i18n="about.p1.p">Rendre les paiements numériques accessibles à chaque Algérien, partout et à tout moment.</p>
+          </div>
+          <div class="pillar red">
+            <div class="ic">🔭</div>
+            <h4 data-i18n="about.p2.h">Notre vision</h4>
+            <p data-i18n="about.p2.p">Devenir le portefeuille numérique de référence en Algérie d'ici 2027.</p>
+          </div>
+          <div class="pillar">
+            <div class="ic">💎</div>
+            <h4 data-i18n="about.p3.h">Nos valeurs</h4>
+            <p data-i18n="about.p3.p">Confiance, transparence, innovation locale et inclusion financière pour tous.</p>
+          </div>
+          <div class="pillar red">
+            <div class="ic">🛡️</div>
+            <h4 data-i18n="about.p4.h">Notre engagement</h4>
+            <p data-i18n="about.p4.p">Zéro compromis sur la sécurité et la conformité réglementaire algérienne.</p>
+          </div>
+        </div>
+      </div>
+
+      <style>
+        @media (max-width: 780px) {
+          .mission-card + div { grid-template-columns: 1fr !important; }
+        }
+      </style>
+
+      <!-- CTA -->
+      <div style="margin-top: 72px; background: var(--surface-2); border: 1px solid var(--border-2); border-radius: 24px; padding: 40px; display: flex; gap: 32px; align-items: center; justify-content: space-between; flex-wrap: wrap;">
+        <div>
+          <h3 style="font-size: 24px; margin-bottom: 8px;" data-i18n="about.cta.h">Vous voulez en savoir plus ?</h3>
+          <p style="color: var(--text-dim); max-width: 520px;" data-i18n="about.cta.p">Nos partenaires publics et privés, nos offres carrières, ou simplement nous contacter — toutes nos portes sont ouvertes.</p>
+        </div>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+          <a class="btn btn-primary btn-lg" href="index.html#assistance" data-i18n="about.cta.contact">Nous contacter</a>
+          <a class="btn btn-ghost btn-lg" href="index.html#partners" data-i18n="about.cta.partners">Nos partenaires</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<div id="footer-slot"></div>
+<div id="modal-slot"></div>
+<script src="i18n.js?v=3"></script>
+<script src="chrome.js?v=3"></script>
+</body>
+</html>

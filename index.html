@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SELEK Cash — Le Portefeuille Numérique de l'Algérie</title>
+<link rel="stylesheet" href="styles.css?v=4">
+<style>
+  /* Critical marquee styles (inlined to defeat any stale cache) */
+  .partners-marquee-viewport {
+    overflow: hidden; width: 100%;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 80px, #000 calc(100% - 80px), transparent 100%);
+            mask-image: linear-gradient(to right, transparent 0, #000 80px, #000 calc(100% - 80px), transparent 100%);
+  }
+  .partners-marquee-track {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 14px;
+    width: max-content;
+    animation: marquee-scroll 60s linear infinite;
+  }
+  .partners-marquee-track:hover { animation-play-state: paused; }
+  @keyframes marquee-scroll {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  body.rtl .partners-marquee-track { animation-direction: reverse; }
+  .partners-marquee-track .partner-pill {
+    flex-shrink: 0 !important;
+    white-space: nowrap;
+  }
+  .partners-marquee-track .partner-pill img {
+    width: auto !important; height: 28px !important; max-width: 80px;
+    object-fit: contain; border-radius: 6px; flex-shrink: 0;
+    background: #fff; padding: 4px 6px;
+    background: transparent; padding: 0;
+  }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<template id="__bundler_thumbnail" data-bg-color="#060C14">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#060C14"/>
+    <g transform="translate(420 220)">
+      <path d="M40 80 H220 Q260 80 260 120 Q260 160 220 160 H100 Q60 160 60 200 Q60 240 100 240 H280"
+            stroke="#00C853" stroke-width="28" stroke-linecap="round" fill="none"/>
+      <circle cx="260" cy="260" r="38" fill="#E23744"/>
+    </g>
+    <g transform="translate(600 540)" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800">
+      <text font-size="72" fill="#ffffff">SELEK<tspan fill="#E23744">Cash</tspan></text>
+      <text y="60" font-size="24" font-weight="500" fill="#8A93A3">Le Portefeuille Numérique de l'Algérie</text>
+    </g>
+  </svg>
+</template>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="index.html" class="brand" aria-label="SELEK Cash accueil">
+      <span class="brand-mark">
+        <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <path d="M8 12 H28 Q32 12 32 16 Q32 20 28 20 H14 Q10 20 10 24 Q10 28 14 28 H32"
+                stroke="#fff" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+          <circle cx="30" cy="30" r="5" fill="#D21034"/>
+        </svg>
+      </span>
+      <span class="brand-text">SELEK<span class="cash">Cash</span></span>
+    </a>
+
+    <div class="nav-links">
+      <div class="has-menu-wrap">
+        <a class="nav-link has-menu" href="#services" data-i18n="nav.services">Nos Services</a>
+        <div class="menu" id="services-menu"></div>
+      </div>
+      <div class="has-menu-wrap">
+        <a class="nav-link has-menu" href="#features" data-i18n="nav.features">Fonctionnalités</a>
+        <div class="menu" id="features-menu"></div>
+      </div>
+      <div class="has-menu-wrap">
+        <a class="nav-link has-menu" href="#assistance" data-i18n="nav.assistance">Assistance</a>
+        <div class="menu" id="assistance-menu"></div>
+      </div>
+      <a class="nav-link" href="a-propos.html" data-i18n="nav.about">À Propos</a>
+      <a class="nav-link" href="faq.html" data-i18n="nav.faq">FAQ</a>
+      <a class="nav-link" href="#demarrer" data-i18n="nav.start">Démarrer</a>
+    </div>
+
+    <div class="nav-cta">
+      <div class="lang-switch" role="group" aria-label="Langue">
+        <button class="lang-btn active" data-lang="fr" onclick="setLang('fr')">FR</button>
+        <button class="lang-btn" data-lang="ar" onclick="setLang('ar')">عربي</button>
+        <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+      </div>
+      <button class="btn btn-ghost" onclick="openAuth('login')" data-i18n="nav.login">Connexion</button>
+      <button class="btn btn-primary" onclick="openAuth('signup')" data-i18n="nav.signup">Créer un compte</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow"><span class="dot"></span><span data-i18n="hero.eyebrow">Disponible sur Android & iOS</span></span>
+      <h1 class="display">
+        Le <span class="accent-g">Portefeuille</span> Numérique <span class="accent-r">Algérien</span>
+      </h1>
+      <p class="hero-sub" data-i18n="hero.sub">
+        Envoyez de l'argent, payez vos factures, vos impôts et vos amendes, scannez et réglez vos achats —
+        tout depuis votre smartphone. Simple, sécurisé et instantané.
+      </p>
+      <div class="hero-ctas">
+        <button class="btn btn-primary btn-lg" onclick="openAuth('signup')" data-i18n="hero.cta1">Ouvrir un compte →</button>
+        <a href="#demarrer" class="btn btn-ghost btn-lg" data-i18n="hero.cta2">Comment ça marche</a>
+      </div>
+      <div class="store-badges">
+        <a class="store-badge" href="#" aria-label="Télécharger sur l'App Store">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M17.6 13.2c0-2.5 2-3.7 2.1-3.8-1.1-1.6-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.6.9-.8 0-1.9-.9-3.2-.9-1.6 0-3.2.9-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.7 2.5 3 2.5 1.2-.1 1.7-.8 3.2-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.3 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.7-3.8zm-2.4-7c.6-.8 1.1-1.9 1-3-1 .1-2.1.7-2.8 1.5-.6.7-1.2 1.8-1.1 2.9 1.1.1 2.2-.6 2.9-1.4z"/></svg>
+          <div><div class="sb-top">Télécharger sur</div><div class="sb-bot">App Store</div></div>
+        </a>
+        <a class="store-badge" href="#" aria-label="Disponible sur Google Play">
+          <svg width="22" height="22" viewBox="0 0 24 24"><path fill="#00E676" d="M3.6 1.5c-.4.4-.6 1-.6 1.8v17.4c0 .8.2 1.4.6 1.8l8.9-11z"/><path fill="#FFC107" d="M15.9 15.5L12.5 12l3.4-3.5 4.2 2.4c1.2.7 1.2 1.8 0 2.5l-4.2 2.1z"/><path fill="#D21034" d="M15.9 15.5l-3.4-3.5-8.9 11c.4.4 1 .5 1.8.1l10.5-7.6z"/><path fill="#4285F4" d="M15.9 8.5L5.4.9C4.6.5 4 .6 3.6 1l8.9 11z"/></svg>
+          <div><div class="sb-top">Disponible sur</div><div class="sb-bot">Google Play</div></div>
+        </a>
+        <div class="qr-card" title="Scannez pour télécharger">
+          <svg class="qr-img" viewBox="0 0 100 100">
+            <rect width="100" height="100" fill="#fff"/>
+            <g fill="#000">
+              <rect x="8" y="8" width="24" height="24"/><rect x="14" y="14" width="12" height="12" fill="#fff"/><rect x="17" y="17" width="6" height="6"/>
+              <rect x="68" y="8" width="24" height="24"/><rect x="74" y="14" width="12" height="12" fill="#fff"/><rect x="77" y="17" width="6" height="6"/>
+              <rect x="8" y="68" width="24" height="24"/><rect x="14" y="74" width="12" height="12" fill="#fff"/><rect x="17" y="77" width="6" height="6"/>
+              <rect x="38" y="10" width="4" height="4"/><rect x="44" y="10" width="4" height="4"/><rect x="50" y="10" width="4" height="4"/><rect x="60" y="10" width="4" height="4"/>
+              <rect x="38" y="18" width="4" height="4"/><rect x="50" y="18" width="4" height="4"/><rect x="60" y="18" width="4" height="4"/>
+              <rect x="38" y="26" width="4" height="4"/><rect x="46" y="26" width="4" height="4"/><rect x="54" y="26" width="4" height="4"/>
+              <rect x="10" y="38" width="4" height="4"/><rect x="18" y="38" width="4" height="4"/><rect x="28" y="38" width="4" height="4"/><rect x="36" y="38" width="4" height="4"/><rect x="46" y="38" width="4" height="4"/><rect x="54" y="38" width="4" height="4"/><rect x="62" y="38" width="4" height="4"/><rect x="70" y="38" width="4" height="4"/><rect x="80" y="38" width="4" height="4"/><rect x="88" y="38" width="4" height="4"/>
+              <rect x="10" y="46" width="4" height="4"/><rect x="20" y="46" width="4" height="4"/><rect x="30" y="46" width="4" height="4"/><rect x="40" y="46" width="4" height="4"/><rect x="50" y="46" width="4" height="4"/><rect x="60" y="46" width="4" height="4"/><rect x="68" y="46" width="4" height="4"/><rect x="76" y="46" width="4" height="4"/><rect x="86" y="46" width="4" height="4"/>
+              <rect x="14" y="54" width="4" height="4"/><rect x="22" y="54" width="4" height="4"/><rect x="32" y="54" width="4" height="4"/><rect x="42" y="54" width="4" height="4"/><rect x="52" y="54" width="4" height="4"/><rect x="64" y="54" width="4" height="4"/><rect x="72" y="54" width="4" height="4"/><rect x="82" y="54" width="4" height="4"/>
+              <rect x="38" y="62" width="4" height="4"/><rect x="46" y="62" width="4" height="4"/><rect x="56" y="62" width="4" height="4"/><rect x="66" y="62" width="4" height="4"/><rect x="76" y="62" width="4" height="4"/><rect x="86" y="62" width="4" height="4"/>
+              <rect x="38" y="70" width="4" height="4"/><rect x="48" y="70" width="4" height="4"/><rect x="58" y="70" width="4" height="4"/><rect x="70" y="70" width="4" height="4"/><rect x="80" y="70" width="4" height="4"/>
+              <rect x="38" y="78" width="4" height="4"/><rect x="46" y="78" width="4" height="4"/><rect x="54" y="78" width="4" height="4"/><rect x="64" y="78" width="4" height="4"/><rect x="74" y="78" width="4" height="4"/><rect x="84" y="78" width="4" height="4"/>
+              <rect x="40" y="86" width="4" height="4"/><rect x="50" y="86" width="4" height="4"/><rect x="60" y="86" width="4" height="4"/><rect x="70" y="86" width="4" height="4"/><rect x="80" y="86" width="4" height="4"/>
+            </g>
+          </svg>
+          <div class="qr-label" data-i18n="hero.qr">Scannez pour télécharger</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phone mockup -->
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="ps-top"><span class="time">9:41</span><span>••• ⚡ 87%</span></div>
+          <div class="ps-hi">Bonsoir, Amine</div>
+          <div class="ps-balance">24 750<span class="c">DZD</span></div>
+
+          <div class="ps-actions">
+            <div class="ps-act"><div class="ic">↗</div><small>Envoyer</small></div>
+            <div class="ps-act"><div class="ic">↙</div><small>Recevoir</small></div>
+            <div class="ps-act"><div class="ic">⌗</div><small>QR Pay</small></div>
+            <div class="ps-act"><div class="ic">+</div><small>Recharger</small></div>
+          </div>
+
+          <div class="ps-section">Transactions récentes</div>
+
+          <div class="ps-tx">
+            <div class="av">SG</div>
+            <div class="tx-main"><strong>Sonelgaz — Facture</strong><span>Hier · 14h32</span></div>
+            <div class="amt neg">−3 240</div>
+          </div>
+          <div class="ps-tx">
+            <div class="av">YB</div>
+            <div class="tx-main"><strong>Yacine B.</strong><span>Aujourd'hui · 11h08</span></div>
+            <div class="amt">+5 000</div>
+          </div>
+          <div class="ps-tx">
+            <div class="av r">V</div>
+            <div class="tx-main"><strong>Vignette Auto</strong><span>Il y a 3 jours</span></div>
+            <div class="amt neg">−2 500</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ PARTNERS BANNER ============ -->
+<section class="partners-banner" style="padding:40px 0;">
+  <div class="container">
+    <div class="partners-label" data-i18n="partners.label">En partenariat avec</div>
+  </div>
+  <div class="partners-marquee-viewport">
+    <div class="partners-marquee-track" id="partnersTrack">
+      <!-- filled by JS (duplicated for seamless loop) -->
+    </div>
+  </div>
+</section>
+
+<template id="partnersTpl">
+  <div class="partner-pill"><img src="assets/logos/algerie-poste.svg" alt="Algérie Poste"> Algérie Poste</div>
+  <div class="partner-pill"><img src="assets/logos/yalidine-express.svg" alt="Yalidine Express"> Yalidine Express</div>
+  <div class="partner-pill"><img src="assets/logos/dhd.svg" alt="DHD-DZ"> DHD-DZ</div>
+  <div class="partner-pill"><img src="assets/logos/zr-express.svg" alt="ZR Express"> ZR Express</div>
+  <div class="partner-pill"><img src="assets/logos/ems.svg" alt="EMS Champion Post"> EMS Champion Post</div>
+  <div class="partner-pill"><img src="assets/logos/police.svg" alt="Police Algérienne"> Police Algérienne</div>
+  <div class="partner-pill"><img src="assets/logos/gendarmerie.svg" alt="Gendarmerie"> Gendarmerie</div>
+  <div class="partner-pill"><img src="assets/logos/satim.svg" alt="SATIM"> SATIM</div>
+  <div class="partner-pill"><img src="assets/logos/sonelgaz.svg" alt="Sonelgaz"> Sonelgaz</div>
+  <div class="partner-pill"><img src="assets/logos/ade.svg" alt="ADE"> ADE</div>
+  <div class="partner-pill"><img src="assets/logos/algerie-telecom.svg" alt="Algérie Télécom"> Algérie Télécom</div>
+  <div class="partner-pill"><img src="assets/logos/mobilis.svg" alt="Mobilis"> Mobilis</div>
+  <div class="partner-pill"><img src="assets/logos/djezzy.svg" alt="Djezzy"> Djezzy</div>
+  <div class="partner-pill"><img src="assets/logos/ooredoo.svg" alt="Ooredoo"> Ooredoo</div>
+  <div class="partner-pill"><img src="assets/logos/impots.svg" alt="Direction Générale des Impôts"> DG des Impôts</div>
+</template>
+
+<!-- ============ TRUST / STATS ============ -->
+<section class="trust-section">
+  <div class="container">
+    <div class="sec-head" style="margin-bottom: 32px;">
+      <span class="eyebrow" style="background:rgba(226,55,68,0.14); color:var(--red); border-color:rgba(226,55,68,0.3);"><span class="dot" style="background:var(--red); box-shadow:0 0 8px var(--red);"></span><span data-i18n="trust.eyebrow">Confiance</span></span>
+      <h2 class="sec-title" data-i18n-html="trust.title">L'Algérie nous fait <span class="accent-g">confiance</span></h2>
+    </div>
+    <div class="stats-grid">
+      <div class="stat">
+        <div class="stat-num"><span data-i18n="trust.s1.n">+850K</span></div>
+        <div class="stat-lbl" data-i18n="trust.s1.l">Utilisateurs actifs</div>
+        <div class="stat-sub" data-i18n="trust.s1.s">À travers les 58 wilayas</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num"><span data-i18n="trust.s2.n">+12M</span></div>
+        <div class="stat-lbl" data-i18n="trust.s2.l">Transactions / an</div>
+        <div class="stat-sub" data-i18n="trust.s2.s">P2P, factures, marchands</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num"><span data-i18n="trust.s3.n">99.97%</span></div>
+        <div class="stat-lbl" data-i18n="trust.s3.l">Disponibilité</div>
+        <div class="stat-sub" data-i18n="trust.s3.s">SLA 24/7 — hébergé en 🇩🇿</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num"><span data-i18n="trust.s4.n">15+</span></div>
+        <div class="stat-lbl" data-i18n="trust.s4.l">Partenaires institutionnels</div>
+        <div class="stat-sub" data-i18n="trust.s4.s">SATIM, Sonelgaz, ADE, télécoms</div>
+      </div>
+    </div>
+    <div class="trust-badges">
+      <div class="trust-badge">
+        <div class="tb-ic" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        </div>
+        <div>
+          <strong data-i18n="trust.b1.t">Banque d'Algérie</strong>
+          <span data-i18n="trust.b1.d">Régulé · Règlement 12-03</span>
+        </div>
+      </div>
+      <div class="trust-badge">
+        <div class="tb-ic" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <div>
+          <strong data-i18n="trust.b2.t">PCI DSS Level 1</strong>
+          <span data-i18n="trust.b2.d">Chiffrement AES-256 · 3D-Secure</span>
+        </div>
+      </div>
+      <div class="trust-badge">
+        <div class="tb-ic" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12 11 14 15 10"/><circle cx="12" cy="12" r="10"/></svg>
+        </div>
+        <div>
+          <strong data-i18n="trust.b3.t">Loi 18-07</strong>
+          <span data-i18n="trust.b3.d">Protection données · KYC 05-01</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NOS SERVICES ============ -->
+<section id="services">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow"><span class="dot"></span><span data-i18n="srv.eyebrow">Nos Services</span></span>
+      <h2 data-i18n-html="srv.title">Tout ce dont vous avez besoin, dans <span class="accent-g">une seule</span> application</h2>
+      <p class="lead" data-i18n="srv.lead">Six services conçus pour simplifier votre quotidien — transferts, paiements, recharges et plus encore.</p>
+    </div>
+
+    <div class="services">
+      <a class="service-card" href="services/p2p.html">
+        <div class="sc-num">01 / TRANSFERT</div>
+        <div class="sc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l4 4-4 4"/><path d="M21 7H9a4 4 0 00-4 4v0"/><path d="M7 21l-4-4 4-4"/><path d="M3 17h12a4 4 0 004-4v0"/></svg></div>
+        <h3 data-i18n="srv.s1.t">Transfert d'Argent Domestique (P2P)</h3>
+        <p class="sc-body" data-i18n="srv.s1.body">Envoyez et recevez de l'argent partout en Algérie — rapidement et en toute sécurité, quelle que soit la ville.</p>
+        <span class="sc-cta" data-i18n="srv.learnmore">En savoir plus</span>
+      </a>
+
+      <a class="service-card" href="services/ecommerce.html">
+        <div class="sc-num">02 / E-COMMERCE</div>
+        <div class="sc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg></div>
+        <h3 data-i18n="srv.s2.t">Achat E-Commerce</h3>
+        <p class="sc-body" data-i18n="srv.s2.body">Payez en ligne sur les sites partenaires tels que beIN, VFS Global et bien d'autres, depuis l'application.</p>
+        <span class="sc-cta" data-i18n="srv.learnmore">En savoir plus</span>
+      </a>
+
+      <a class="service-card red" href="services/impots.html">
+        <div class="sc-num">03 / FISCAL</div>
+        <div class="sc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+        <h3 data-i18n="srv.s3.t">Paiement Impôts et Vignette</h3>
+        <p class="sc-body" data-i18n="srv.s3.body">Réglez vos taxes, impôts et la vignette de votre voiture — fini les longues files d'attente et les congés gaspillés.</p>
+        <span class="sc-cta" data-i18n="srv.learnmore">En savoir plus</span>
+      </a>
+
+      <a class="service-card" href="services/factures.html">
+        <div class="sc-num">04 / FACTURES</div>
+        <div class="sc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+        <h3 data-i18n="srv.s4.t">Paiement des Factures</h3>
+        <p class="sc-body" data-i18n="srv.s4.body">Eau, électricité, téléphone — grâce à nos partenariats avec Sonelgaz, ADE et les opérateurs téléphoniques d'Algérie.</p>
+        <span class="sc-cta" data-i18n="srv.learnmore">En savoir plus</span>
+      </a>
+
+      <a class="service-card red" href="services/amendes.html">
+        <div class="sc-num">05 / AMENDES</div>
+        <div class="sc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 100 20 10 10 0 000-20z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+        <h3 data-i18n="srv.s5.t">Paiement des Amendes de la Circulation</h3>
+        <p class="sc-body" data-i18n="srv.s5.body">Flashez le QR code ou saisissez la référence de votre contravention — et réglez directement depuis votre mobile.</p>
+        <span class="sc-cta" data-i18n="srv.learnmore">En savoir plus</span>
+      </a>
+
+      <a class="service-card" href="services/qr-pay.html">
+        <div class="sc-num">06 / QR PAY</div>
+        <div class="sc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="3" height="3"/><rect x="18" y="14" width="3" height="3"/><rect x="14" y="18" width="3" height="3"/><rect x="18" y="18" width="3" height="3"/></svg></div>
+        <h3 data-i18n="srv.s6.t">QR Pay SATIM</h3>
+        <p class="sc-body" data-i18n="srv.s6.body">Paiement sans contact et sans carte — scannez le QR code du commerçant et validez en un instant.</p>
+        <span class="sc-cta" data-i18n="srv.learnmore">En savoir plus</span>
+      </a>
+
+      <a class="service-card green" href="services/tap-to-pay.html">
+        <div class="sc-num">07 / NFC</div>
+        <div class="sc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12a7 7 0 0114 0"/><path d="M8.5 12a3.5 3.5 0 017 0"/><circle cx="12" cy="12" r="1"/><path d="M3 18h18"/></svg></div>
+        <h3 data-i18n="srv.s7.t">Tap to Pay (NFC)</h3>
+        <p class="sc-body" data-i18n="srv.s7.body">Votre smartphone devient votre carte. Approchez-le du terminal SATIM pour régler vos achats — sans carte, sans contact, en moins d'une seconde.</p>
+        <span class="sc-cta" data-i18n="srv.learnmore">En savoir plus</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DEMARRER EN 3 ETAPES ============ -->
+<section id="demarrer" style="background:var(--bg-2); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow"><span class="dot"></span><span data-i18n="how.eyebrow">Démarrez en 3 étapes</span></span>
+      <h2 data-i18n-html="how.title">De l'installation à votre <span class="accent-r">premier paiement</span> en moins de 5 minutes</h2>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="n">1</div>
+        <h4 data-i18n="how.step1.t">Téléchargez l'application</h4>
+        <p data-i18n="how.step1.d">Depuis l'App Store ou Google Play, ou scannez le QR code en haut de la page. Installation gratuite et rapide.</p>
+      </div>
+      <div class="step">
+        <div class="n">2</div>
+        <h4 data-i18n="how.step2.t">Rechargez votre compte</h4>
+        <p data-i18n-html="how.step2.d">Rendez-vous dans un bureau d'<strong>Algérie Poste</strong> et déposez le montant souhaité, puis créditez votre portefeuille Selek Cash pour lancer vos transactions.</p>
+      </div>
+      <div class="step">
+        <div class="n">3</div>
+        <h4 data-i18n="how.step3.t">Payez, transférez, recevez</h4>
+        <p data-i18n="how.step3.d">Pour commerçants et particuliers : glissez l'application vers celle d'un autre utilisateur pour transformer votre smartphone en terminal de paiement (NFC, QR, sans contact).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TAP TO PAY ============ -->
+<section id="tap-to-pay" style="padding: 80px 0; background: linear-gradient(180deg, transparent, rgba(0,200,83,0.04));">
+  <div class="container">
+    <div style="display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center;">
+      <div>
+        <span class="eyebrow"><span class="dot"></span><span data-i18n="ttp.eyebrow">Nouveau · NFC</span></span>
+        <h2 style="font-size: 40px; line-height: 1.1; margin-top: 14px;" data-i18n-html="ttp.title.full">
+          <span class="accent-g">Tap to Pay</span> — payez en approchant votre téléphone
+        </h2>
+        <p style="color: var(--text-dim); font-size: 17px; line-height: 1.6; margin-top: 16px; max-width: 560px;" data-i18n="ttp.sub">
+          Votre smartphone devient votre carte bancaire. Grâce à la technologie NFC, approchez simplement votre iPhone ou Android d'un terminal compatible pour régler vos achats — sans carte, sans code pour les petits montants, sans contact.
+        </p>
+
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 28px;">
+          <div style="background: var(--surface-2); border: 1px solid var(--border-2); border-radius: 14px; padding: 18px;">
+            <div style="font-size: 24px;">📱</div>
+            <div style="font-weight: 700; margin-top: 8px;" data-i18n="ttp.c1.t">iPhone & Android</div>
+            <div style="color: var(--text-dim); font-size: 13px; margin-top: 4px;" data-i18n="ttp.c1.d">Compatible iOS 15+ et Android 8+ avec puce NFC.</div>
+          </div>
+          <div style="background: var(--surface-2); border: 1px solid var(--border-2); border-radius: 14px; padding: 18px;">
+            <div style="font-size: 24px;">⚡</div>
+            <div style="font-weight: 700; margin-top: 8px;" data-i18n="ttp.c2.t">Moins de 1 seconde</div>
+            <div style="color: var(--text-dim); font-size: 13px; margin-top: 4px;" data-i18n="ttp.c2.d">Paiement instantané par simple contact.</div>
+          </div>
+          <div style="background: var(--surface-2); border: 1px solid var(--border-2); border-radius: 14px; padding: 18px;">
+            <div style="font-size: 24px;">🔒</div>
+            <div style="font-weight: 700; margin-top: 8px;" data-i18n="ttp.c3.t">Sécurisé par biométrie</div>
+            <div style="color: var(--text-dim); font-size: 13px; margin-top: 4px;" data-i18n="ttp.c3.d">Face ID, empreinte ou code à chaque transaction.</div>
+          </div>
+          <div style="background: var(--surface-2); border: 1px solid var(--border-2); border-radius: 14px; padding: 18px;">
+            <div style="font-size: 24px;">🏪</div>
+            <div style="font-weight: 700; margin-top: 8px;" data-i18n="ttp.c4.t">Commerçants SATIM</div>
+            <div style="color: var(--text-dim); font-size: 13px; margin-top: 4px;" data-i18n="ttp.c4.d">Accepté chez tous les TPE NFC du réseau SATIM.</div>
+          </div>
+        </div>
+
+        <div style="margin-top: 32px; display: flex; gap: 12px; flex-wrap: wrap;">
+          <button class="btn btn-primary btn-lg" onclick="openAuth('signup')" data-i18n="ttp.cta1">Activer Tap to Pay →</button>
+          <a class="btn btn-ghost btn-lg" href="#demarrer" data-i18n="ttp.cta2">Voir la démo</a>
+        </div>
+      </div>
+
+      <div style="position: relative; display: flex; justify-content: center; align-items: center; min-height: 460px;">
+        <!-- Phone mock -->
+        <div style="position: relative; width: 260px; height: 440px; background: #0b1220; border: 8px solid #1a2332; border-radius: 42px; box-shadow: 0 30px 80px rgba(0,0,0,0.5), 0 0 0 1px var(--border-2); overflow: hidden;">
+          <div style="position: absolute; top: 14px; left: 50%; transform: translateX(-50%); width: 90px; height: 22px; background: #000; border-radius: 14px;"></div>
+          <div style="padding: 56px 20px 20px; color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 11px; opacity: 0.6;">SELEK Cash</div>
+          <div style="padding: 0 20px; color: #fff;">
+            <div style="font-size: 13px; opacity: 0.7;" data-i18n="ttp.phone.amount">Montant</div>
+            <div style="font-size: 36px; font-weight: 800; margin-top: 4px;">2 450 <span style="font-size: 16px; opacity: 0.6;">DA</span></div>
+            <div style="margin-top: 40px; text-align: center;">
+              <div style="width: 120px; height: 120px; margin: 0 auto; border: 2px solid var(--green); border-radius: 50%; display: grid; place-items: center; position: relative;">
+                <div style="font-size: 44px;">📡</div>
+                <div class="nfc-ring" style="position: absolute; inset: -14px; border: 2px solid var(--green); border-radius: 50%; opacity: 0.5;"></div>
+                <div class="nfc-ring-2" style="position: absolute; inset: -28px; border: 2px solid var(--green); border-radius: 50%; opacity: 0.25;"></div>
+              </div>
+              <div style="margin-top: 20px; font-weight: 700; color: var(--green-light);" data-i18n="ttp.phone.hint">Approchez du terminal</div>
+              <div style="font-size: 12px; opacity: 0.6; margin-top: 4px;" data-i18n="ttp.phone.bio">Face ID activé</div>
+            </div>
+          </div>
+        </div>
+        <!-- Terminal mock -->
+        <div style="position: absolute; right: 0; bottom: 40px; width: 140px; height: 180px; background: #1a2332; border-radius: 16px; border: 1px solid var(--border-2); padding: 14px; transform: rotate(6deg); box-shadow: 0 20px 40px rgba(0,0,0,0.4);">
+          <div style="width: 100%; height: 60px; background: #0b1220; border-radius: 6px; display: grid; place-items: center; color: var(--green-light); font-family: 'JetBrains Mono', monospace; font-size: 11px;">2 450 DA</div>
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px;">
+            <div style="height: 20px; background: #2a3548; border-radius: 4px;"></div>
+            <div style="height: 20px; background: #2a3548; border-radius: 4px;"></div>
+            <div style="height: 20px; background: #2a3548; border-radius: 4px;"></div>
+            <div style="height: 20px; background: #2a3548; border-radius: 4px;"></div>
+            <div style="height: 20px; background: #2a3548; border-radius: 4px;"></div>
+            <div style="height: 20px; background: #2a3548; border-radius: 4px;"></div>
+          </div>
+          <div style="text-align: center; color: var(--text-faint); font-size: 9px; margin-top: 8px; letter-spacing: 1px;">SATIM TPE</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <style>
+    @keyframes nfc-pulse { 0% { transform: scale(0.9); opacity: 0.7; } 100% { transform: scale(1.5); opacity: 0; } }
+    .nfc-ring { animation: nfc-pulse 1.8s ease-out infinite; }
+    .nfc-ring-2 { animation: nfc-pulse 1.8s ease-out infinite .4s; }
+    @media (max-width: 900px) { #tap-to-pay > .container > div { grid-template-columns: 1fr !important; } }
+  </style>
+</section>
+
+<!-- ============ FONCTIONNALITES (features) ============ -->
+<section id="features">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow"><span class="dot"></span><span data-i18n="feat.eyebrow">Fonctionnalités</span></span>
+      <h2 data-i18n-html="feat.title.html">Conçu pour être <span class="accent-g">simple</span>, pensé pour être <span class="accent-r">puissant</span></h2>
+    </div>
+
+    <div class="features">
+      <a class="feature" href="features/historique.html">
+        <div class="feat-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-5"/></svg></div>
+        <h3 data-i18n="feat.f1.t">Historique complet</h3>
+        <p data-i18n="feat.f1.body">Visualisation, filtres par date ou catégorie, export PDF pour vos dossiers administratifs, conservation 5 ans.</p>
+      </a>
+      <a class="feature" href="features/alertes.html">
+        <div class="feat-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0112 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 004 0"/></svg></div>
+        <h3 data-i18n="feat.f2.t">Alertes intelligentes</h3>
+        <p data-i18n="feat.f2.body">Notifications push instantanées, rappels avant échéance de facture, résumé mensuel par catégorie.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ASSISTANCE ============ -->
+<section id="assistance" style="background:var(--bg-2); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow"><span class="dot"></span><span data-i18n="sup.eyebrow">Assistance</span></span>
+      <h2 data-i18n-html="sup.title.html">Une équipe à votre <span class="accent-g">écoute</span>, 7j/7</h2>
+    </div>
+
+    <div class="features">
+      <div class="feature">
+        <div class="feat-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg></div>
+        <h3 data-i18n="sup.phone">Centre d'aide</h3>
+        <p style="color:var(--text-dim); font-size:14px; line-height:1.7;" data-i18n-html="sup.phone.body">
+          <strong style="color:#fff;">Téléphone :</strong> (+213) 055 98 20 92<br>
+          <strong style="color:#fff;">E-mail :</strong> support@selekcash.com
+        </p>
+      </div>
+      <div class="feature">
+        <div class="feat-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+        <h3 data-i18n="sup.email">Contact</h3>
+        <p style="color:var(--text-dim); font-size:14px; line-height:1.7;" data-i18n-html="sup.email.body">
+          <strong style="color:#fff;">Téléphone :</strong> (+213) 055 98 20 92<br>
+          <strong style="color:#fff;">Email :</strong> contacte@selekcash.com
+        </p>
+      </div>
+      <div class="feature">
+        <div class="feat-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <h3 data-i18n="sup.addr">Adresse</h3>
+        <p style="color:var(--text-dim); font-size:14px; line-height:1.7;" data-i18n-html="sup.addr.full">
+          Faubourg El Kahina<br>Rue 32, Bordj Bou Arreridj<br>34000, Algérie
+        </p>
+      </div>
+    </div>
+
+    <div style="margin-top:24px; padding:22px; border-radius:16px; background:rgba(226,55,68,0.1); border:1px solid rgba(226,55,68,0.3); display:flex; align-items:center; gap:18px; flex-wrap:wrap;">
+      <div style="width:44px; height:44px; border-radius:12px; background:var(--red); display:grid; place-items:center; color:#fff; flex-shrink:0;">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </div>
+      <div style="flex:1; min-width:220px;">
+        <strong style="color:#fff; font-size:15px;" data-i18n="sup.fraud.t">Signaler un problème ou fraude</strong>
+        <div style="color:var(--text-dim); font-size:13px; margin-top:4px;" data-i18n-html="sup.fraud.d">Envoyez-nous immédiatement un mail à <a href="mailto:abus@selekcash.com" style="color:var(--red); font-weight:600;">abus@selekcash.com</a></div>
+      </div>
+      <a href="mailto:abus@selekcash.com" class="btn btn-red" data-i18n="sup.fraud.btn">Signaler →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ TEASER ============ -->
+<section id="faq-teaser" style="padding: 80px 0; background: var(--bg-2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+  <div class="container">
+    <div class="sec-head" style="text-align:center; margin: 0 auto 40px;">
+      <span class="eyebrow"><span class="dot"></span><span data-i18n="faq.eyebrow">Questions fréquentes</span></span>
+      <h2 class="sec-title" data-i18n-html="faq.home.title">Vos questions, <span class="accent-g">nos réponses</span></h2>
+      <p class="sec-lead" data-i18n="faq.home.lead">Tout ce qu'il faut savoir avant de commencer — création de compte, frais, retraits, sécurité.</p>
+    </div>
+    <div style="max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px;">
+      <details class="ft-row">
+        <summary data-i18n="faq.q1">Qu'est-ce que Selek Cash et comment ça marche ?</summary>
+        <div class="ft-body" data-i18n="faq.a1">Selek Cash est un portefeuille numérique qui vous permet d'envoyer, recevoir et payer de l'argent instantanément. Selek Cash est accessible à tous, y compris les Algériens et les étrangers présents dans le pays. Selek Cash est agréé par la Banque d'Algérie et propose une large gamme de services financiers.</div>
+      </details>
+      <details class="ft-row">
+        <summary data-i18n="faq.q11">Y a-t-il des frais pour utiliser Selek Cash ?</summary>
+        <div class="ft-body" data-i18n="faq.a11">Non. Le seul frais appliqué est de 10 DZD par transaction quotidienne.</div>
+      </details>
+      <details class="ft-row">
+        <summary data-i18n="faq.q4">Comment créer un compte Selek Cash ?</summary>
+        <div class="ft-body" data-i18n="faq.home.a4">Téléchargez l'application Selek Cash, vérifiez votre numéro par OTP, connectez votre carte Internet Banking et choisissez votre option de paiement virtuel. Vous pouvez également déposer des fonds dans n'importe quel bureau Algérie Poste.</div>
+      </details>
+      <details class="ft-row">
+        <summary data-i18n="faq.q14">Puis-je envoyer de l'argent à l'étranger via ce service ?</summary>
+        <div class="ft-body" data-i18n="faq.a14">Non. Ce service est strictement réservé aux paiements, envois et réceptions de transferts en Algérie. Les transferts internationaux sortants ne sont pas pris en charge.</div>
+      </details>
+    </div>
+    <div style="text-align: center; margin-top: 36px;">
+      <a href="faq.html" class="btn btn-primary btn-lg" data-i18n="faq.home.cta">Voir toutes les FAQ →</a>
+    </div>
+  </div>
+  <style>
+    .ft-row { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; transition: border-color .2s, background .2s; }
+    .ft-row[open] { border-color: rgba(0,200,83,0.4); background: rgba(0,200,83,0.04); }
+    .ft-row summary { list-style: none; cursor: pointer; padding: 18px 56px 18px 22px; font-weight: 600; font-size: 15px; color: #fff; position: relative; line-height: 1.5; }
+    .ft-row summary::-webkit-details-marker { display: none; }
+    .ft-row summary::after { content: ""; position: absolute; right: 22px; top: 50%; width: 9px; height: 9px; border-right: 2px solid var(--text-dim); border-bottom: 2px solid var(--text-dim); transform: translateY(-70%) rotate(45deg); transition: transform .2s; }
+    .ft-row[open] summary::after { transform: translateY(-30%) rotate(-135deg); border-color: var(--green-light); }
+    .ft-row .ft-body { padding: 0 22px 20px; color: var(--text-dim); font-size: 14.5px; line-height: 1.7; }
+    body.rtl .ft-row summary { padding: 18px 22px 18px 56px; }
+    body.rtl .ft-row summary::after { right: auto; left: 22px; }
+  </style>
+</section>
+
+<!-- ============ CTA STRIP ============ -->
+<section style="padding: 60px 0;">
+  <div class="container">
+    <div style="background:linear-gradient(120deg, rgba(0,200,83,0.15), rgba(226,55,68,0.12)); border:1px solid var(--border-2); border-radius:24px; padding:48px; display:flex; gap:32px; align-items:center; justify-content:space-between; flex-wrap:wrap;">
+      <div>
+        <h2 style="font-size:32px;" data-i18n-html="cta.title.html">Prêt à rejoindre <span class="accent-g">Selek Cash</span> ?</h2>
+        <p style="color:var(--text-dim); margin-top:10px; max-width:520px;" data-i18n="cta.sub">Téléchargez l'application, rechargez via Algérie Poste et commencez vos transactions aujourd'hui.</p>
+      </div>
+      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <button class="btn btn-primary btn-lg" onclick="openAuth('signup')" data-i18n="cta.btn1">Créer un compte</button>
+        <a class="btn btn-ghost btn-lg" href="#demarrer" data-i18n="cta.btn2">En savoir plus</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="brand" style="gap:10px;">
+          <span class="brand-mark">
+            <svg viewBox="0 0 40 40" fill="none"><path d="M8 12 H28 Q32 12 32 16 Q32 20 28 20 H14 Q10 20 10 24 Q10 28 14 28 H32" stroke="#fff" stroke-width="3.2" stroke-linecap="round" fill="none"/><circle cx="30" cy="30" r="5" fill="#D21034"/></svg>
+          </span>
+          <span class="brand-text">SELEK<span class="cash">Cash</span></span>
+        </div>
+        <p data-i18n="foot.tagline">Le Portefeuille Numérique de l'Algérie. Envoyez, payez, recevez — tout depuis votre smartphone.</p>
+        <div class="foot-social">
+          <a class="soc soc-facebook" href="#" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+          <a class="soc soc-instagram" href="#" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+          <a class="soc soc-x" href="#" aria-label="X (Twitter)"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2H21l-6.56 7.5L22 22h-6.828l-5.34-6.98L3.6 22H1l7-8-7-12h6.914l4.8 6.34L18.244 2zm-2.39 18h1.89L7.2 4H5.22l10.635 16z"/></svg></a>
+          <a class="soc soc-linkedin" href="#" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+          <a class="soc soc-youtube" href="#" aria-label="YouTube"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M22.54 6.42a2.78 2.78 0 00-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 00-1.94 2A29 29 0 001 11.75a29 29 0 00.46 5.33A2.78 2.78 0 003.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 001.94-2 29 29 0 00.46-5.25 29 29 0 00-.46-5.33zM9.75 15.02V8.48l5.75 3.27-5.75 3.27z"/></svg></a>
+        </div>
+      </div>
+
+      <div>
+        <div class="foot-h" data-i18n="foot.services">Services</div>
+        <ul class="foot-list">
+          <li><a href="services/p2p.html" data-i18n="foot.s1">Transfert d'Argent Domestique (P2P)</a></li>
+          <li><a href="services/ecommerce.html" data-i18n="foot.s2">Achat E-Commerce</a></li>
+          <li><a href="services/impots.html" data-i18n="foot.s3">Paiement Impôts et Vignette</a></li>
+          <li><a href="services/factures.html" data-i18n="foot.s4">Paiement des Factures</a></li>
+          <li><a href="services/amendes.html" data-i18n="foot.s5">Paiement des Amendes</a></li>
+          <li><a href="services/qr-pay.html" data-i18n="foot.s6">QR Pay SATIM</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="foot-h" data-i18n="foot.features">Fonctionnalités</div>
+        <ul class="foot-list">
+          <li><a href="features/historique.html" data-i18n="foot.f1">Historique complet</a></li>
+          <li><a href="features/alertes.html" data-i18n="foot.f2">Alertes intelligentes</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="foot-h" data-i18n="foot.about">À Propos</div>
+        <ul class="foot-list">
+          <li><a href="a-propos.html" data-i18n="foot.a1">Qui sommes-nous</a></li>
+          <li><a href="a-propos.html#partners" data-i18n="foot.a2">Nos partenaires</a></li>
+          <li><a href="a-propos.html" data-i18n="foot.a3">Carrières</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="foot-h" data-i18n="foot.assistance">Assistance</div>
+        <ul class="foot-list">
+          <li><a href="#assistance" data-i18n-html="foot.as1.full">Centre d'aide <small>(+213) 055 98 20 92</small></a></li>
+          <li><a href="#assistance" data-i18n-html="foot.as2.full">Contact <small>contacte@selekcash.com</small></a></li>
+          <li><a href="#assistance" data-i18n-html="foot.as3.full">Adresse <small>Bordj Bou Arreridj 34000</small></a></li>
+          <li><a href="mailto:abus@selekcash.com" data-i18n="foot.as4">Signaler une fraude</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="foot-h" data-i18n="foot.legal">Légal</div>
+        <ul class="foot-list">
+          <li><a href="legal/privacy.html" data-i18n="foot.l1">Politique de confidentialité</a></li>
+          <li><a href="legal/terms.html" data-i18n="foot.l2">Conditions d'utilisation</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="foot-bot">
+      <div data-i18n="foot.copy">© 2026 Selek Cash — Tous droits réservés.</div>
+      <a href="#" class="pci-badge" aria-label="PCI DSS Compliant" title="Payment Card Industry Data Security Standard">
+        <img src="assets/logos/pci-dss.svg" alt="PCI DSS" height="36">
+      </a>
+      <div data-i18n="foot.host">Hébergement 🇩🇿 Algérie</div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ AUTH MODAL ============ -->
+<div class="modal-backdrop" id="authModal" onclick="if(event.target===this)closeAuth()">
+  <div class="modal-wrap">
+    <div class="modal" role="dialog" aria-modal="true">
+      <button class="close" onclick="closeAuth()" aria-label="Fermer">✕</button>
+      <div class="tabs">
+        <button id="tab-login" class="active" onclick="switchAuth('login')" data-i18n="auth.login">Connexion</button>
+        <button id="tab-signup" onclick="switchAuth('signup')" data-i18n="auth.signup">Créer un compte</button>
+      </div>
+
+      <div id="pane-login">
+        <h3 data-i18n="auth.login.h">Bon retour.</h3>
+        <p class="sub" data-i18n="auth.login.sub">Connectez-vous pour accéder à votre portefeuille Selek Cash.</p>
+        <form onsubmit="event.preventDefault(); fakeAuth('login')">
+          <div class="field"><label data-i18n="auth.phoneOrEmail">Téléphone ou e-mail</label><input type="text" placeholder="+213 555 00 00 00" required></div>
+          <div class="field"><label data-i18n="auth.pwd">Mot de passe</label><input type="password" placeholder="••••••••" required></div>
+          <button class="btn btn-primary" type="submit" data-i18n="auth.submit.login">Se connecter →</button>
+        </form>
+        <div class="alt" data-i18n-html="auth.switch.toSignup">Pas encore de compte ? <a style="color:var(--green-light); font-weight:600;" href="#" onclick="switchAuth('signup'); return false;">Créez-en un</a></div>
+      </div>
+
+      <div id="pane-signup" style="display:none;">
+        <h3 data-i18n="auth.signup.h">Créez votre compte.</h3>
+        <p class="sub" data-i18n="auth.signup.sub">En quelques secondes — vérifiez votre identité après l'inscription.</p>
+        <form onsubmit="event.preventDefault(); fakeAuth('signup')">
+          <div class="field"><label data-i18n="auth.name">Nom complet</label><input type="text" placeholder="Amine Bouras" required></div>
+          <div class="field"><label data-i18n="auth.phone">Téléphone</label><input type="tel" placeholder="+213 555 00 00 00" required></div>
+          <div class="field"><label data-i18n="auth.pwd">Mot de passe</label><input type="password" placeholder="8 caractères minimum" data-i18n-placeholder="auth.pwd.ph" required minlength="8"></div>
+          <button class="btn btn-primary" type="submit" data-i18n="auth.submit.signup">Créer mon compte →</button>
+        </form>
+        <div class="alt" data-i18n-html="auth.switch.toLogin">Déjà membre ? <a style="color:var(--green-light); font-weight:600;" href="#" onclick="switchAuth('login'); return false;">Se connecter</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ TWEAKS PANEL ============ -->
+<div id="tweaks">
+  <h4>Tweaks</h4>
+  <div class="tw-row">
+    <label>Palette</label>
+    <select id="tw-palette">
+      <option value="flag">Drapeau (vert + rouge)</option>
+      <option value="neon">Fintech néon</option>
+      <option value="warm">Lumineux chaud</option>
+    </select>
+  </div>
+  <div class="tw-row">
+    <label>Vert</label>
+    <input id="tw-green" type="color" value="#00C853">
+  </div>
+  <div class="tw-row">
+    <label>Rouge</label>
+    <input id="tw-red" type="color" value="#E23744">
+  </div>
+  <div class="tw-row">
+    <label>Fond</label>
+    <select id="tw-bg">
+      <option value="dark">Sombre</option>
+      <option value="deep">Très sombre</option>
+    </select>
+  </div>
+</div>
+
+<script>
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "palette": "neon",
+  "green": "#00E676",
+  "red": "#FF3B4A",
+  "bg": "dark"
+}/*EDITMODE-END*/;
+
+function applyTweaks(t) {
+  const root = document.documentElement.style;
+  if (t.palette === 'neon') { t.green = '#00E676'; t.red = '#FF3B4A'; }
+  else if (t.palette === 'warm') { t.green = '#13A84B'; t.red = '#E23744'; }
+  root.setProperty('--green', t.green);
+  root.setProperty('--red', t.red);
+  root.setProperty('--green-light', t.green);
+  root.setProperty('--bg', t.bg === 'deep' ? '#03060B' : '#060C14');
+}
+applyTweaks(TWEAK_DEFAULTS);
+
+// Tweaks protocol
+let currentTweaks = {...TWEAK_DEFAULTS};
+window.addEventListener('message', (e) => {
+  const m = e.data;
+  if (m && m.type === '__activate_edit_mode') document.getElementById('tweaks').classList.add('open');
+  if (m && m.type === '__deactivate_edit_mode') document.getElementById('tweaks').classList.remove('open');
+});
+window.parent && window.parent.postMessage({type:'__edit_mode_available'}, '*');
+
+['tw-palette','tw-green','tw-red','tw-bg'].forEach(id => {
+  const el = document.getElementById(id);
+  el.addEventListener('change', () => {
+    currentTweaks = {
+      palette: document.getElementById('tw-palette').value,
+      green: document.getElementById('tw-green').value,
+      red: document.getElementById('tw-red').value,
+      bg: document.getElementById('tw-bg').value
+    };
+    applyTweaks(currentTweaks);
+    window.parent && window.parent.postMessage({type:'__edit_mode_set_keys', edits: currentTweaks}, '*');
+  });
+});
+// Sync initial UI state
+document.getElementById('tw-palette').value = TWEAK_DEFAULTS.palette;
+document.getElementById('tw-green').value = TWEAK_DEFAULTS.green;
+document.getElementById('tw-red').value = TWEAK_DEFAULTS.red;
+document.getElementById('tw-bg').value = TWEAK_DEFAULTS.bg;
+
+// Auth modal
+function openAuth(which) { document.getElementById('authModal').classList.add('open'); switchAuth(which); }
+function closeAuth() { document.getElementById('authModal').classList.remove('open'); }
+function switchAuth(which) {
+  document.getElementById('tab-login').classList.toggle('active', which==='login');
+  document.getElementById('tab-signup').classList.toggle('active', which==='signup');
+  document.getElementById('pane-login').style.display = which==='login' ? 'block' : 'none';
+  document.getElementById('pane-signup').style.display = which==='signup' ? 'block' : 'none';
+}
+function fakeAuth(kind) {
+  alert(kind==='login' ? 'Connexion — ce prototype ne gère pas l\'authentification réelle.' : 'Compte créé (démo). Vérification d\'identité à venir.');
+  closeAuth();
+}
+
+// Dropdown menus — populate (with i18n keys so language switching works)
+function menuItem(icon, titleKey, titleFr, descKey, descFr, href) {
+  return `<a href="${href}"><span class="menu-icon">${icon}</span><span class="menu-text"><strong data-i18n="${titleKey}">${titleFr}</strong><span data-i18n="${descKey}">${descFr}</span></span></a>`;
+}
+document.getElementById('services-menu').innerHTML = [
+  menuItem('💸', 'nav.svc.p2p',  "Transfert (P2P)",         'nav.svc.p2p.d',  "Envoyer/recevoir en Algérie",      "services/p2p.html"),
+  menuItem('🛒', 'nav.svc.ec',   'E-Commerce',              'nav.svc.ec.d',   "Payer en ligne",                   "services/ecommerce.html"),
+  menuItem('📋', 'nav.svc.tax',  'Impôts & Vignette',       'nav.svc.tax.d',  "Taxes en un clic",                 "services/impots.html"),
+  menuItem('🧾', 'nav.svc.bill', 'Factures',                'nav.svc.bill.d', "Eau, électricité, télé",           "services/factures.html"),
+  menuItem('🚦', 'nav.svc.fine', 'Amendes',                 'nav.svc.fine.d', "Depuis votre mobile",              "services/amendes.html"),
+  menuItem('📱', 'nav.svc.qr',   'QR Pay SATIM',            'nav.svc.qr.d',   "Paiement sans contact",            "services/qr-pay.html"),
+  menuItem('📡', 'nav.svc.nfc',  'Tap to Pay (NFC)',        'nav.svc.nfc.d',  "Approchez votre téléphone",        "services/tap-to-pay.html"),
+].join('');
+document.getElementById('features-menu').innerHTML = [
+  menuItem('📊', 'nav.ft.hist',  'Historique complet',      'nav.ft.hist.d',  "Filtres, export PDF, 5 ans",       "features/historique.html"),
+  menuItem('🔔', 'nav.ft.alert', 'Alertes intelligentes',   'nav.ft.alert.d', "Notifications et rappels",         "features/alertes.html"),
+].join('');
+document.getElementById('assistance-menu').innerHTML = [
+  menuItem('💬', 'nav.as.help',    "Centre d'aide",          'nav.as.help.d',    "(+213) 055 98 20 92",              "#assistance"),
+  menuItem('✉️', 'nav.as.contact', 'Contact',                'nav.as.contact.d', "contacte@selekcash.com",           "#assistance"),
+  menuItem('📍', 'nav.as.addr',    'Adresse',                'nav.as.addr.d',    "Bordj Bou Arreridj",               "#assistance"),
+  menuItem('❓', 'nav.faq',        'FAQ',                    'nav.faq.d',        "Questions fréquentes",             "faq.html"),
+  menuItem('⚠️', 'nav.as.fraud',   'Signaler fraude',        'nav.as.fraud.d',   "abus@selekcash.com",               "mailto:abus@selekcash.com"),
+].join('');
+
+// Re-apply current language so the freshly-injected dropdown content is translated
+if (window.applyLang) window.applyLang();
+
+// Escape to close modal
+document.addEventListener('keydown', e => { if (e.key==='Escape') closeAuth(); });
+
+// Partners marquee — duplicate the template into the track TWICE for a seamless loop
+(function initPartnersMarquee() {
+  const tpl = document.getElementById('partnersTpl');
+  const track = document.getElementById('partnersTrack');
+  if (!tpl || !track) return;
+  // Two copies so the -50% translation at the loop point is invisible
+  track.appendChild(tpl.content.cloneNode(true));
+  track.appendChild(tpl.content.cloneNode(true));
+})();
+
+// Language switcher — i18n dictionary (unused; kept for compat, overridden by i18n.js)
+const LANGS_LOCAL_UNUSED = {
+  fr: {
+    dir: 'ltr',
+    'nav.services': 'Nos Services',
+    'nav.features': 'Fonctionnalités',
+    'nav.assistance': 'Assistance',
+    'nav.about': 'À Propos',
+    'nav.start': 'Démarrer',
+    'nav.login': 'Connexion',
+    'nav.signup': 'Créer un compte',
+    'hero.eyebrow': 'Disponible sur Android & iOS',
+    'hero.h1a': 'Le ',
+    'hero.h1b': 'Portefeuille',
+    'hero.h1c': ' Numérique ',
+    'hero.h1d': 'Algérien',
+    'hero.sub': "Envoyez de l'argent, payez vos factures, vos impôts et vos amendes, scannez et réglez vos achats — tout depuis votre smartphone. Simple, sécurisé et instantané.",
+    'hero.cta1': 'Ouvrir un compte →',
+    'hero.cta2': 'Comment ça marche',
+    'partners.label': 'En partenariat avec',
+  },
+  ar: {
+    dir: 'rtl',
+    'nav.services': 'خدماتنا',
+    'nav.features': 'الميزات',
+    'nav.assistance': 'المساعدة',
+    'nav.about': 'من نحن',
+    'nav.start': 'ابدأ',
+    'nav.login': 'تسجيل الدخول',
+    'nav.signup': 'إنشاء حساب',
+    'hero.eyebrow': 'متوفر على أندرويد و iOS',
+    'hero.h1a': 'المحفظة ',
+    'hero.h1b': 'الرقمية',
+    'hero.h1c': ' ',
+    'hero.h1d': 'الجزائرية',
+    'hero.sub': 'أرسل الأموال، ادفع فواتيرك وضرائبك ومخالفاتك، امسح وادفع مشترياتك — كل ذلك من هاتفك الذكي. بسيط وآمن وفوري.',
+    'hero.cta1': 'افتح حسابًا ←',
+    'hero.cta2': 'كيف يعمل',
+    'partners.label': 'بالشراكة مع',
+  },
+  en: {
+    dir: 'ltr',
+    'nav.services': 'Our Services',
+    'nav.features': 'Features',
+    'nav.assistance': 'Support',
+    'nav.about': 'About',
+    'nav.start': 'Get Started',
+    'nav.login': 'Log in',
+    'nav.signup': 'Sign up',
+    'hero.eyebrow': 'Available on Android & iOS',
+    'hero.h1a': 'The ',
+    'hero.h1b': 'Digital',
+    'hero.h1c': ' Wallet of ',
+    'hero.h1d': 'Algeria',
+    'hero.sub': 'Send money, pay bills, taxes and fines, scan and pay for your purchases — all from your smartphone. Simple, secure and instant.',
+    'hero.cta1': 'Open an account →',
+    'hero.cta2': 'How it works',
+    'partners.label': 'In partnership with',
+  }
+};
+
+function setLang_OLD_UNUSED(lang) {
+  const L = LANGS_LOCAL_UNUSED[lang]; if (!L) return;
+  // superseded by window.setLang in i18n.js
+}
+</script>
+<!-- Shared i18n (FR/AR/EN) -->
+<script src="i18n.js"></script>
+<script>
+// ---- Scroll-reveal animations ----
+(function() {
+  const SEL = '.hero-grid > *,.services > *,.steps > *,.features > *,.partners-section > *,.section-head,.stats-grid > *,.stat,.trust-badges > *,.foot-grid > *';
+  const targets = document.querySelectorAll(SEL);
+  let i = 0;
+  targets.forEach(el => {
+    if (el.classList.contains('reveal')) return;
+    el.classList.add('reveal');
+    el.style.setProperty('--reveal-delay', `${(i++ % 6) * 60}ms`);
+  });
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    targets.forEach(el => io.observe(el));
+  } else {
+    targets.forEach(el => el.classList.add('is-in'));
+  }
+})();
+</script>
+</body>
+</html>
